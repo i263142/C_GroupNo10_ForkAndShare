@@ -223,9 +223,13 @@ a:hover {
    Cream background (#F5EBDD) with Forest Green (#354C37) text-based branding.
    -------------------------------------------------------------------------- */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   background-color: var(--cream);
   color: var(--forest-green);
   border-bottom: 2px solid var(--sage-green);
+  box-shadow: 0 2px 8px rgba(73, 58, 48, 0.08);
 }
 
 .header-inner {
@@ -444,6 +448,8 @@ a:hover {
   /* Toggled by js/shared.js when hamburger button is clicked */
   .nav-list.is-open {
     display: flex;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
   }
 
   .nav-link {
