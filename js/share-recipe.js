@@ -17,6 +17,9 @@
   "use strict";
 
   var STORAGE_KEY = "forkAndShare_myRecipes";
+  var SUBMITTED_RECIPES_KEY = "forkAndShare_submittedRecipes";
+  var CURRENT_USER_KEY = "forkAndShare_currentUser";
+  var USERS_KEY = "forkAndShare_users";
   var MY_RECIPES_URL = "my-recipes.html";
   var PLACEHOLDER_IMAGE = "../images/meal-placeholder.jpg";
   var UNITS = ["g", "kg", "ml", "cups", "tbsp", "tsp", "pieces"];
@@ -32,8 +35,70 @@
   var dom = {};
 
   /* ------------------------------------------------------------------------
-     1. Helpers
+     1. Helpers & Standalone Auth Check
      ------------------------------------------------------------------------ */
+  function getAuthMode() {
+    try {
+      var rawUser = window.localStorage.getItem(CURRENT_USER_KEY);
+      if (rawUser) {
+        var parsedUser = JSON.parse(rawUser);
+        if (parsedUser && typeof parsedUser === "object") {
+          return { status: "authenticated", user: parsedUser };
+        }
+      }
+    } catch (error) {
+      // Ignore storage or JSON errors and check integration state
+    }
+
+    var isAccountIntegrated = false;
+    try {
+      var hasUsersKey = window.localStorage.getItem(USERS_KEY) !== null;
+      var hasAccountReference =
+        typeof document !== "undefined" &&
+        Boolean(document.querySelector('script[src*="account.js"], a[href*="login.html"]'));
+      isAccountIntegrated = hasUsersKey || hasAccountReference;
+    } catch (error) {
+      isAccountIntegrated = false;
+    }
+
+    return {
+      status: isAccountIntegrated ? "guest" : "standalone",
+      user: null
+    };
+  }
+
+  function applyGuestFormState() {
+    if (!dom.form) {
+      return;
+    }
+    if (getAuthMode().status !== "guest") {
+      return;
+    }
+
+    var controls = dom.form.querySelectorAll("input, select, textarea, button");
+    Array.prototype.forEach.call(controls, function (el) {
+      el.disabled = true;
+    });
+
+    var uploadLabels = dom.form.querySelectorAll(".file-upload-label");
+    Array.prototype.forEach.call(uploadLabels, function (label) {
+      label.classList.add("is-disabled");
+      label.setAttribute("aria-disabled", "true");
+    });
+  }
+
+  function syncSubmittedRecipesIfPresent(recipes) {
+    try {
+      var raw = window.localStorage.getItem(SUBMITTED_RECIPES_KEY);
+      if (raw === null) {
+        return;
+      }
+      window.localStorage.setItem(SUBMITTED_RECIPES_KEY, JSON.stringify(recipes));
+    } catch (error) {
+      // Ignore storage errors gracefully
+    }
+  }
+
   function clampInt(value, min, max, fallback) {
     var num = parseInt(value, 10);
     if (isNaN(num)) {
@@ -574,6 +639,7 @@
     var updated = [recipe].concat(existingRecipes);
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      syncSubmittedRecipesIfPresent(updated);
       return true;
     } catch (error) {
       // If an uploaded Data URL exceeded localStorage quota, fall back gracefully to placeholder
@@ -581,6 +647,7 @@
         recipe.image = PLACEHOLDER_IMAGE;
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+          syncSubmittedRecipesIfPresent(updated);
           return true;
         } catch (fallbackError) {
           return false;
@@ -595,12 +662,13 @@
     var servings = clampInt(dom.servingsInput.value, 1, 50, 4);
     var prepMins = clampInt(dom.prepTimeInput.value, 0, 1440, 10);
     var cookMins = clampInt(dom.cookTimeInput.value, 0, 1440, 0);
+    var auth = getAuthMode();
 
     var formattedIngredients = getValidIngredients().map(function (item) {
       return formatNumber(parseFloat(item.qty)) + " " + item.unit + " " + item.name.trim();
     });
 
-    return {
+    var recipeObj = {
       id: generateUniqueId(title, existingRecipes),
       title: title,
       categories: state.selectedCategories.slice(),
@@ -613,10 +681,22 @@
       ingredients: formattedIngredients,
       steps: getValidSteps()
     };
+
+    if (auth.status === "authenticated" && auth.user) {
+      recipeObj.author = auth.user.fullName || "Home Cook";
+      recipeObj.userId = auth.user.id || null;
+    }
+
+    return recipeObj;
   }
 
   function handleSubmit(event) {
     event.preventDefault();
+
+    if (getAuthMode().status === "guest") {
+      setError(dom.formErrorBanner, "Please sign in to submit a recipe.");
+      return;
+    }
 
     if (!validateForm()) {
       return;
@@ -717,6 +797,7 @@
 
     renderIngredients();
     renderSteps();
+    applyGuestFormState();
   }
 
   document.addEventListener("DOMContentLoaded", init);

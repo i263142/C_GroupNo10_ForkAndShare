@@ -30,7 +30,9 @@
   var STORAGE_KEYS = {
     MY_RECIPES: "forkAndShare_myRecipes",
     EDIT_RECIPE_DRAFT: "forkAndShare_editRecipe",
-    SELECTED_RECIPE: "forkAndShare_selectedRecipe"
+    SELECTED_RECIPE: "forkAndShare_selectedRecipe",
+    CURRENT_USER: "forkAndShare_currentUser",
+    USERS: "forkAndShare_users"
   };
 
   var FALLBACK_IMAGE = "../images/meal-placeholder.jpg";
@@ -155,8 +157,68 @@
   var dom = {};
 
   /* ------------------------------------------------------------------------
-     4. Storage & URL Helpers
+     4. Standalone Auth, Storage & URL Helpers
      ------------------------------------------------------------------------ */
+  function getAuthMode() {
+    try {
+      var rawUser = window.localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+      if (rawUser) {
+        var parsedUser = JSON.parse(rawUser);
+        if (parsedUser && typeof parsedUser === "object") {
+          return { status: "authenticated", user: parsedUser };
+        }
+      }
+    } catch (error) {
+      // Ignore storage or JSON errors and check integration state
+    }
+
+    var isAccountIntegrated = false;
+    try {
+      var hasUsersKey = window.localStorage.getItem(STORAGE_KEYS.USERS) !== null;
+      var hasAccountReference =
+        typeof document !== "undefined" &&
+        Boolean(document.querySelector('script[src*="account.js"], a[href*="login.html"]'));
+      isAccountIntegrated = hasUsersKey || hasAccountReference;
+    } catch (error) {
+      isAccountIntegrated = false;
+    }
+
+    return {
+      status: isAccountIntegrated ? "guest" : "standalone",
+      user: null
+    };
+  }
+
+  function renderAuthStatus() {
+    var auth = getAuthMode();
+    var isGuest = auth.status === "guest";
+
+    if (dom.authBadge) {
+      if (auth.status === "authenticated" && auth.user) {
+        dom.authBadge.textContent = "Signed in as " + (auth.user.fullName || "Home Cook");
+        dom.authBadge.hidden = false;
+      } else {
+        dom.authBadge.textContent = "";
+        dom.authBadge.hidden = true;
+      }
+    }
+
+    if (dom.searchInput) {
+      dom.searchInput.disabled = isGuest;
+    }
+
+    if (dom.createCard) {
+      dom.createCard.disabled = isGuest;
+      if (isGuest) {
+        dom.createCard.setAttribute("aria-disabled", "true");
+        dom.createCard.classList.add("is-disabled");
+      } else {
+        dom.createCard.removeAttribute("aria-disabled");
+        dom.createCard.classList.remove("is-disabled");
+      }
+    }
+  }
+
   function cloneRecipe(recipe) {
     return JSON.parse(JSON.stringify(recipe));
   }
@@ -300,6 +362,13 @@
      6. Navigation Actions
      ------------------------------------------------------------------------ */
   function navigateToCreateRecipe(event) {
+    if (getAuthMode().status === "guest") {
+      if (event) {
+        event.preventDefault();
+      }
+      return;
+    }
+
     var customEvent = new CustomEvent("forkAndShare:navigate", {
       cancelable: true,
       detail: {
@@ -318,6 +387,10 @@
     if (event) {
       event.preventDefault();
       event.stopPropagation();
+    }
+
+    if (getAuthMode().status === "guest") {
+      return;
     }
 
     try {
@@ -430,6 +503,11 @@
       createLink.href = ROUTES.createRecipe;
       createLink.className = "btn btn-primary";
       createLink.textContent = "Upload Your First Recipe";
+      if (getAuthMode().status === "guest") {
+        createLink.disabled = true;
+        createLink.setAttribute("aria-disabled", "true");
+        createLink.classList.add("is-disabled");
+      }
       createLink.addEventListener("click", navigateToCreateRecipe);
       emptyBox.appendChild(createLink);
 
@@ -484,6 +562,10 @@
     editBtn.className = "recipe-card__edit-btn";
     editBtn.setAttribute("aria-label", "Edit " + recipe.title);
     editBtn.setAttribute("title", "Edit " + recipe.title);
+    if (getAuthMode().status === "guest") {
+      editBtn.disabled = true;
+      editBtn.setAttribute("aria-disabled", "true");
+    }
     editBtn.appendChild(createEditIconSvg());
     editBtn.addEventListener("click", function (event) {
       handleEditRecipe(recipe, event);
@@ -648,6 +730,7 @@
      ------------------------------------------------------------------------ */
   function cacheDom() {
     dom.pageRoot = document.getElementById("my-recipes-page");
+    dom.authBadge = document.getElementById("my-recipes-auth-badge");
     dom.grid = document.getElementById("my-recipes-grid");
     dom.createCard = document.getElementById("create-new-recipe-card");
     dom.searchInput = document.getElementById("my-recipes-search");
@@ -689,6 +772,7 @@
 
   function init() {
     cacheDom();
+    renderAuthStatus();
     state.recipes = loadRecipes();
     readInitialFiltersFromContext();
 
