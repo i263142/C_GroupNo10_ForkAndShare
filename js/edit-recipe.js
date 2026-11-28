@@ -34,15 +34,16 @@
     ingredients: [{ name: "", qty: "", unit: "g" }],
     steps: [""],
     imageDataUrl: "",
-    titleTouched: false
+    titleTouched: false,
+    auth: { status: "standalone", user: null }
   };
 
   var dom = {};
 
   /* ------------------------------------------------------------------------
-     1. Standalone Auth & Storage Helpers
+     1. Auth & Storage Helpers
      ------------------------------------------------------------------------ */
-  function getAuthMode() {
+  async function detectAuthMode() {
     try {
       var rawUser = window.localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
       if (rawUser) {
@@ -52,31 +53,29 @@
         }
       }
     } catch (error) {
-      // Ignore storage or JSON errors and check integration state
+      // Ignore storage or JSON errors
     }
 
-    var isAccountIntegrated = false;
     try {
-      var hasUsersKey = window.localStorage.getItem(STORAGE_KEYS.USERS) !== null;
-      var hasAccountReference =
-        typeof document !== "undefined" &&
-        Boolean(document.querySelector('script[src*="account.js"], a[href*="login.html"]'));
-      isAccountIntegrated = hasUsersKey || hasAccountReference;
+      var response = await window.fetch("login.html", {
+        method: "HEAD",
+        cache: "no-store"
+      });
+      if (response && response.ok) {
+        return { status: "guest", user: null };
+      }
     } catch (error) {
-      isAccountIntegrated = false;
+      // 404, network error, or file:// fetch failure -> standalone mode
     }
 
-    return {
-      status: isAccountIntegrated ? "guest" : "standalone",
-      user: null
-    };
+    return { status: "standalone", user: null };
   }
 
   function applyGuestFormState() {
     if (!dom.form) {
       return;
     }
-    if (getAuthMode().status !== "guest") {
+    if (state.auth.status !== "guest") {
       return;
     }
 
@@ -90,6 +89,22 @@
       label.classList.add("is-disabled");
       label.setAttribute("aria-disabled", "true");
     });
+  }
+
+  function doesRecipeBelongToUser(recipe, user) {
+    if (!recipe || typeof recipe !== "object" || !user || typeof user !== "object") {
+      return false;
+    }
+    if (recipe.userId) {
+      return Boolean(user.id && String(recipe.userId) === String(user.id));
+    }
+    if (recipe.author) {
+      return Boolean(
+        user.fullName &&
+        String(recipe.author).trim().toLowerCase() === String(user.fullName).trim().toLowerCase()
+      );
+    }
+    return true;
   }
 
   function loadStoredRecipes() {
@@ -137,13 +152,38 @@
     }
   }
 
-  function syncSubmittedRecipesIfPresent(recipes) {
+  function syncSubmittedRecipesAndUser(allRecipes) {
+    var auth = state.auth;
+    var user = auth.status === "authenticated" ? auth.user : null;
+    var userRecipes = user
+      ? allRecipes.filter(function (item) { return doesRecipeBelongToUser(item, user); })
+      : allRecipes.slice();
+
     try {
-      var raw = window.localStorage.getItem(STORAGE_KEYS.SUBMITTED_RECIPES);
-      if (raw === null) {
-        return;
+      window.localStorage.setItem(STORAGE_KEYS.SUBMITTED_RECIPES, JSON.stringify(userRecipes));
+
+      if (user) {
+        user.submittedCount = userRecipes.length;
+        window.localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
+
+        var rawUsers = window.localStorage.getItem(STORAGE_KEYS.USERS);
+        if (rawUsers) {
+          var users = JSON.parse(rawUsers);
+          if (Array.isArray(users)) {
+            var idx = users.findIndex(function (u) {
+              return (
+                u &&
+                ((user.id && u.id === user.id) ||
+                  (user.email && u.email && u.email.toLowerCase() === user.email.toLowerCase()))
+              );
+            });
+            if (idx >= 0) {
+              users[idx] = Object.assign({}, users[idx], { submittedCount: userRecipes.length });
+              window.localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+            }
+          }
+        }
       }
-      window.localStorage.setItem(STORAGE_KEYS.SUBMITTED_RECIPES, JSON.stringify(recipes));
     } catch (error) {
       // Ignore storage errors gracefully
     }
@@ -832,7 +872,7 @@
 
   function buildUpdatedRecipeObject() {
     var existing = state.targetRecipe;
-    var auth = getAuthMode();
+    var auth = state.auth;
     var title = dom.titleInput.value.trim();
     var servings = clampInt(dom.servingsInput.value, 1, 50, 4);
     var prepMins = clampInt(dom.prepTimeInput.value, 0, 1440, 10);
@@ -885,14 +925,14 @@
 
     try {
       window.localStorage.setItem(STORAGE_KEYS.MY_RECIPES, JSON.stringify(nextRecipes));
-      syncSubmittedRecipesIfPresent(nextRecipes);
+      syncSubmittedRecipesAndUser(nextRecipes);
       return true;
     } catch (error) {
       if (updatedRecipe.image !== PLACEHOLDER_IMAGE) {
         updatedRecipe.image = PLACEHOLDER_IMAGE;
         try {
           window.localStorage.setItem(STORAGE_KEYS.MY_RECIPES, JSON.stringify(nextRecipes));
-          syncSubmittedRecipesIfPresent(nextRecipes);
+          syncSubmittedRecipesAndUser(nextRecipes);
           return true;
         } catch (fallbackError) {
           return false;
@@ -904,7 +944,7 @@
 
   function handleUpdateSubmit(event) {
     event.preventDefault();
-    if (getAuthMode().status === "guest") {
+    if (state.auth.status === "guest") {
       setError(dom.formErrorBanner, "Please sign in to update a recipe.");
       return;
     }
@@ -926,7 +966,7 @@
   }
 
   function handleDeleteRecipe() {
-    if (getAuthMode().status === "guest") {
+    if (state.auth.status === "guest") {
       setError(dom.formErrorBanner, "Please sign in to delete a recipe.");
       return;
     }
@@ -949,7 +989,7 @@
 
     try {
       window.localStorage.setItem(STORAGE_KEYS.MY_RECIPES, JSON.stringify(remaining));
-      syncSubmittedRecipesIfPresent(remaining);
+      syncSubmittedRecipesAndUser(remaining);
     } catch (error) {
       setError(
         dom.formErrorBanner,
@@ -1075,7 +1115,7 @@
     }
   }
 
-  function init() {
+  async function init() {
     cacheDom();
 
     var recipe = findRecipeForEditing();
@@ -1102,8 +1142,12 @@
     bindImageUpload();
     bindEvents();
     populateForm(recipe);
+
+    state.auth = await detectAuthMode();
     applyGuestFormState();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  document.addEventListener("DOMContentLoaded", function () {
+    init();
+  });
 })();

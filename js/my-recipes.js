@@ -151,15 +151,16 @@
   var state = {
     recipes: [],
     searchQuery: "",
-    categoryFilter: "All"
+    categoryFilter: "All",
+    auth: { status: "standalone", user: null }
   };
 
   var dom = {};
 
   /* ------------------------------------------------------------------------
-     4. Standalone Auth, Storage & URL Helpers
+     4. Auth, Storage & URL Helpers
      ------------------------------------------------------------------------ */
-  function getAuthMode() {
+  async function detectAuthMode() {
     try {
       var rawUser = window.localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
       if (rawUser) {
@@ -169,28 +170,42 @@
         }
       }
     } catch (error) {
-      // Ignore storage or JSON errors and check integration state
+      // Ignore storage or JSON errors
     }
 
-    var isAccountIntegrated = false;
     try {
-      var hasUsersKey = window.localStorage.getItem(STORAGE_KEYS.USERS) !== null;
-      var hasAccountReference =
-        typeof document !== "undefined" &&
-        Boolean(document.querySelector('script[src*="account.js"], a[href*="login.html"]'));
-      isAccountIntegrated = hasUsersKey || hasAccountReference;
+      var response = await window.fetch("login.html", {
+        method: "HEAD",
+        cache: "no-store"
+      });
+      if (response && response.ok) {
+        return { status: "guest", user: null };
+      }
     } catch (error) {
-      isAccountIntegrated = false;
+      // 404, network error, or file:// fetch failure -> standalone mode
     }
 
-    return {
-      status: isAccountIntegrated ? "guest" : "standalone",
-      user: null
-    };
+    return { status: "standalone", user: null };
+  }
+
+  function doesRecipeBelongToUser(recipe, user) {
+    if (!recipe || typeof recipe !== "object" || !user || typeof user !== "object") {
+      return false;
+    }
+    if (recipe.userId) {
+      return Boolean(user.id && String(recipe.userId) === String(user.id));
+    }
+    if (recipe.author) {
+      return Boolean(
+        user.fullName &&
+        String(recipe.author).trim().toLowerCase() === String(user.fullName).trim().toLowerCase()
+      );
+    }
+    return true;
   }
 
   function renderAuthStatus() {
-    var auth = getAuthMode();
+    var auth = state.auth;
     var isGuest = auth.status === "guest";
 
     if (dom.authBadge) {
@@ -224,6 +239,11 @@
   }
 
   function loadRecipes() {
+    var auth = state.auth;
+    if (auth.status === "guest") {
+      return [];
+    }
+
     try {
       var raw = window.localStorage.getItem(STORAGE_KEYS.MY_RECIPES);
       if (!raw) {
@@ -235,15 +255,21 @@
         return [];
       }
 
-      var userRecipes = parsed.filter(function (recipe) {
+      var cleanedRecipes = parsed.filter(function (recipe) {
         return recipe && typeof recipe === "object" && !isUntouchedLegacySeed(recipe);
       });
 
-      if (userRecipes.length !== parsed.length) {
-        saveRecipes(userRecipes);
+      if (cleanedRecipes.length !== parsed.length) {
+        saveRecipes(cleanedRecipes);
       }
 
-      return userRecipes;
+      if (auth.status === "authenticated" && auth.user) {
+        return cleanedRecipes.filter(function (recipe) {
+          return doesRecipeBelongToUser(recipe, auth.user);
+        });
+      }
+
+      return cleanedRecipes;
     } catch (error) {
       return [];
     }
@@ -362,7 +388,7 @@
      6. Navigation Actions
      ------------------------------------------------------------------------ */
   function navigateToCreateRecipe(event) {
-    if (getAuthMode().status === "guest") {
+    if (state.auth.status === "guest") {
       if (event) {
         event.preventDefault();
       }
@@ -389,7 +415,7 @@
       event.stopPropagation();
     }
 
-    if (getAuthMode().status === "guest") {
+    if (state.auth.status === "guest") {
       return;
     }
 
@@ -503,7 +529,7 @@
       createLink.href = ROUTES.createRecipe;
       createLink.className = "btn btn-primary";
       createLink.textContent = "Upload Your First Recipe";
-      if (getAuthMode().status === "guest") {
+      if (state.auth.status === "guest") {
         createLink.disabled = true;
         createLink.setAttribute("aria-disabled", "true");
         createLink.classList.add("is-disabled");
@@ -562,7 +588,7 @@
     editBtn.className = "recipe-card__edit-btn";
     editBtn.setAttribute("aria-label", "Edit " + recipe.title);
     editBtn.setAttribute("title", "Edit " + recipe.title);
-    if (getAuthMode().status === "guest") {
+    if (state.auth.status === "guest") {
       editBtn.disabled = true;
       editBtn.setAttribute("aria-disabled", "true");
     }
@@ -770,10 +796,8 @@
     });
   }
 
-  function init() {
+  async function init() {
     cacheDom();
-    renderAuthStatus();
-    state.recipes = loadRecipes();
     readInitialFiltersFromContext();
 
     if (dom.searchInput) {
@@ -782,6 +806,10 @@
 
     bindEvents();
     renderCategoryChips();
+
+    state.auth = await detectAuthMode();
+    renderAuthStatus();
+    state.recipes = loadRecipes();
     renderGrid();
 
     window.ForkAndShareMyRecipes = {
@@ -810,5 +838,7 @@
     };
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  document.addEventListener("DOMContentLoaded", function () {
+    init();
+  });
 })();
