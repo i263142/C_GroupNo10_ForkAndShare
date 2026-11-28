@@ -55,9 +55,8 @@
         <h1 class="section-title share-heading">Add a New Recipe</h1>
       </div>
 
-      <div class="share-layout">
-        <!-- Left Column: Recipe Submission Form -->
-        <form id="share-recipe-form" class="share-form" novalidate>
+      <!-- Recipe Submission Form (Single-Column Layout) -->
+      <form id="share-recipe-form" class="share-form" novalidate>
           <div id="form-error-banner" class="form-banner form-banner--error" role="alert" hidden></div>
 
           <!-- Categories -->
@@ -313,78 +312,7 @@
             <a href="my-recipes.html" class="btn btn-outline">Cancel</a>
             <button type="submit" id="submit-recipe-btn" class="btn btn-primary">Submit</button>
           </div>
-        </form>
-
-        <!-- Right Column: Live Logic & Calculation Summary Box -->
-        <aside class="summary-sidebar" aria-labelledby="summary-heading">
-          <div class="card summary-card">
-            <div class="summary-card-header">
-              <h2 id="summary-heading" class="form-section-title">Recipe Summary</h2>
-              <span id="summary-difficulty-badge" class="difficulty-badge difficulty-badge--easy">Easy</span>
-            </div>
-
-            <dl class="summary-stats">
-              <div class="summary-stat">
-                <dt>Total Time</dt>
-                <dd id="summary-total-time">10 mins</dd>
-              </div>
-              <div class="summary-stat">
-                <dt>Prep / Cook</dt>
-                <dd id="summary-time-breakdown">10m prep &middot; 0m cook</dd>
-              </div>
-              <div class="summary-stat">
-                <dt>Ingredients</dt>
-                <dd id="summary-ingredient-count">0 valid</dd>
-              </div>
-              <div class="summary-stat">
-                <dt>Steps</dt>
-                <dd id="summary-step-count">0 steps</dd>
-              </div>
-            </dl>
-
-            <hr class="summary-divider">
-
-            <div class="scaling-box">
-              <div class="scaling-header">
-                <label class="scaling-title" for="scale-servings-input">
-                  Preview Scaling for <span id="scale-servings-label">4</span> Servings
-                </label>
-                <span id="summary-scale-factor" class="scale-factor-badge">1x</span>
-              </div>
-
-              <div class="stepper-control stepper-control--compact">
-                <button
-                  type="button"
-                  id="scale-decrease-btn"
-                  class="stepper-btn"
-                  aria-label="Decrease preview servings"
-                >-</button>
-                <input
-                  type="number"
-                  id="scale-servings-input"
-                  class="stepper-input"
-                  min="1"
-                  max="100"
-                  step="1"
-                  value="4"
-                >
-                <button
-                  type="button"
-                  id="scale-increase-btn"
-                  class="stepper-btn"
-                  aria-label="Increase preview servings"
-                >+</button>
-              </div>
-
-              <ul id="summary-scaled-ingredients" class="scaled-ingredients-list" aria-live="polite">
-                <li class="scaled-ingredients-empty">
-                  Add an ingredient with a quantity to preview scaled measurements.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </aside>
-      </div>
+      </form>
     </div>
   </main>
 

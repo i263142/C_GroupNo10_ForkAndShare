@@ -6,11 +6,9 @@
  * 2. Manage dynamic ingredient rows (Name, Qty, Unit, remove) and numbered
  *    preparation step rows (reorder ^/v, remove).
  * 3. Handle servings, prep time, and optional cook time stepper controls.
- * 4. Compute live summary stats (Total Time, Difficulty badge, and interactive
- *    "Preview Scaling for X Servings" multiplier).
- * 5. Convert uploaded image files to Data URLs with graceful fallback to
+ * 4. Convert uploaded image files to Data URLs with graceful fallback to
  *    ../images/meal-placeholder.jpg.
- * 6. Validate required fields with inline error messages, save the new recipe
+ * 5. Validate required fields with inline error messages, save the new recipe
  *    into localStorage ("forkAndShare_myRecipes") matching my-recipes.js schema,
  *    and redirect to my-recipes.html.
  */
@@ -28,8 +26,6 @@
     ingredients: [{ name: "", qty: "", unit: "g" }],
     steps: [""],
     imageDataUrl: "",
-    scaleTargetServings: 4,
-    scaleManuallyAdjusted: false,
     titleTouched: false
   };
 
@@ -55,21 +51,6 @@
   function formatNumber(num) {
     var rounded = Math.round(num * 100) / 100;
     return String(rounded);
-  }
-
-  function formatDuration(totalMinutes) {
-    if (totalMinutes <= 0) {
-      return "0 mins";
-    }
-    if (totalMinutes < 60) {
-      return totalMinutes + (totalMinutes === 1 ? " min" : " mins");
-    }
-    var hours = Math.floor(totalMinutes / 60);
-    var mins = totalMinutes % 60;
-    if (mins === 0) {
-      return hours + (hours === 1 ? " hr" : " hrs");
-    }
-    return hours + (hours === 1 ? " hr " : " hrs ") + mins + " mins";
   }
 
   function slugifyTitle(title) {
@@ -190,7 +171,6 @@
       nameInput.addEventListener("input", function (event) {
         state.ingredients[index].name = event.target.value;
         clearIngredientsErrorIfReady();
-        updateSummary();
       });
 
       var qtyInput = document.createElement("input");
@@ -204,7 +184,6 @@
       qtyInput.addEventListener("input", function (event) {
         state.ingredients[index].qty = event.target.value;
         clearIngredientsErrorIfReady();
-        updateSummary();
       });
 
       var unitSelect = document.createElement("select");
@@ -221,7 +200,6 @@
       });
       unitSelect.addEventListener("change", function (event) {
         state.ingredients[index].unit = event.target.value;
-        updateSummary();
       });
 
       var removeBtn = document.createElement("button");
@@ -238,7 +216,6 @@
         state.ingredients.splice(index, 1);
         renderIngredients();
         clearIngredientsErrorIfReady();
-        updateSummary();
       });
 
       row.appendChild(nameInput);
@@ -300,7 +277,6 @@
         if (getValidSteps().length > 0) {
           setError(dom.stepsError, "");
         }
-        updateSummary();
       });
 
       var controls = document.createElement("div");
@@ -344,7 +320,6 @@
         if (getValidSteps().length > 0) {
           setError(dom.stepsError, "");
         }
-        updateSummary();
       });
 
       controls.appendChild(upBtn);
@@ -367,7 +342,6 @@
     state.steps[index] = state.steps[targetIndex];
     state.steps[targetIndex] = swapped;
     renderSteps();
-    updateSummary();
   }
 
   /* ------------------------------------------------------------------------
@@ -393,34 +367,12 @@
 
         var next = clampInt(current + delta, isNaN(min) ? 0 : min, isNaN(max) ? 9999 : max, current);
         input.value = String(next);
-
-        if (targetId === "recipe-servings" && !state.scaleManuallyAdjusted) {
-          state.scaleTargetServings = next;
-          if (dom.scaleServingsInput) {
-            dom.scaleServingsInput.value = String(next);
-          }
-        }
-
-        updateSummary();
       });
     });
 
     if (dom.servingsInput) {
-      dom.servingsInput.addEventListener("input", function () {
-        var servings = clampInt(dom.servingsInput.value, 1, 50, 4);
-        if (!state.scaleManuallyAdjusted) {
-          state.scaleTargetServings = servings;
-          if (dom.scaleServingsInput) {
-            dom.scaleServingsInput.value = String(servings);
-          }
-        }
-        updateSummary();
-      });
-
       dom.servingsInput.addEventListener("blur", function () {
-        var servings = clampInt(dom.servingsInput.value, 1, 50, 4);
-        dom.servingsInput.value = String(servings);
-        updateSummary();
+        dom.servingsInput.value = String(clampInt(dom.servingsInput.value, 1, 50, 4));
       });
     }
 
@@ -428,141 +380,14 @@
       if (!input) {
         return;
       }
-      input.addEventListener("input", updateSummary);
       input.addEventListener("blur", function () {
         input.value = String(clampInt(input.value, 0, 1440, 0));
-        updateSummary();
       });
     });
   }
 
   /* ------------------------------------------------------------------------
-     6. Live Logic & Calculation Summary Box
-     ------------------------------------------------------------------------ */
-  function calculateDifficulty(validIngredientCount, validStepCount, totalMins) {
-    if (validIngredientCount > 10 || validStepCount > 7 || totalMins > 60) {
-      return { label: "Advanced", className: "difficulty-badge--advanced" };
-    }
-    if (validIngredientCount > 5 || validStepCount > 4 || totalMins > 30) {
-      return { label: "Medium", className: "difficulty-badge--medium" };
-    }
-    return { label: "Easy", className: "difficulty-badge--easy" };
-  }
-
-  function updateSummary() {
-    var servings = clampInt(dom.servingsInput ? dom.servingsInput.value : 4, 1, 50, 4);
-    var prepMins = clampInt(dom.prepTimeInput ? dom.prepTimeInput.value : 10, 0, 1440, 10);
-    var cookMins = clampInt(dom.cookTimeInput ? dom.cookTimeInput.value : 0, 0, 1440, 0);
-    var totalMins = prepMins + cookMins;
-
-    var validIngredients = getValidIngredients();
-    var validSteps = getValidSteps();
-    var difficulty = calculateDifficulty(validIngredients.length, validSteps.length, totalMins);
-
-    if (dom.summaryTotalTime) {
-      dom.summaryTotalTime.textContent = formatDuration(totalMins);
-    }
-    if (dom.summaryTimeBreakdown) {
-      dom.summaryTimeBreakdown.textContent = prepMins + "m prep · " + cookMins + "m cook";
-    }
-    if (dom.summaryIngredientCount) {
-      dom.summaryIngredientCount.textContent = validIngredients.length + " valid";
-    }
-    if (dom.summaryStepCount) {
-      dom.summaryStepCount.textContent =
-        validSteps.length + (validSteps.length === 1 ? " step" : " steps");
-    }
-    if (dom.summaryDifficultyBadge) {
-      dom.summaryDifficultyBadge.textContent = difficulty.label;
-      dom.summaryDifficultyBadge.className = "difficulty-badge " + difficulty.className;
-    }
-
-    var targetServings = clampInt(state.scaleTargetServings, 1, 100, servings);
-    var multiplier = targetServings / servings;
-
-    if (dom.scaleServingsLabel) {
-      dom.scaleServingsLabel.textContent = String(targetServings);
-    }
-    if (dom.summaryScaleFactor) {
-      dom.summaryScaleFactor.textContent = formatNumber(multiplier) + "x";
-    }
-
-    renderScaledIngredients(validIngredients, multiplier);
-  }
-
-  function renderScaledIngredients(validIngredients, multiplier) {
-    if (!dom.scaledIngredientsList) {
-      return;
-    }
-
-    dom.scaledIngredientsList.innerHTML = "";
-
-    if (validIngredients.length === 0) {
-      var emptyLi = document.createElement("li");
-      emptyLi.className = "scaled-ingredients-empty";
-      emptyLi.textContent = "Add an ingredient with a quantity to preview scaled measurements.";
-      dom.scaledIngredientsList.appendChild(emptyLi);
-      return;
-    }
-
-    validIngredients.forEach(function (item) {
-      var scaledQty = parseFloat(item.qty) * multiplier;
-      var li = document.createElement("li");
-      li.className = "scaled-ingredient-item";
-
-      var nameSpan = document.createElement("span");
-      nameSpan.textContent = item.name.trim();
-
-      var qtySpan = document.createElement("span");
-      qtySpan.className = "scaled-ingredient-qty";
-      qtySpan.textContent = formatNumber(scaledQty) + " " + item.unit;
-
-      li.appendChild(nameSpan);
-      li.appendChild(qtySpan);
-      dom.scaledIngredientsList.appendChild(li);
-    });
-  }
-
-  function bindScalingControls() {
-    if (dom.scaleDecreaseBtn) {
-      dom.scaleDecreaseBtn.addEventListener("click", function () {
-        state.scaleManuallyAdjusted = true;
-        state.scaleTargetServings = clampInt(state.scaleTargetServings - 1, 1, 100, 1);
-        if (dom.scaleServingsInput) {
-          dom.scaleServingsInput.value = String(state.scaleTargetServings);
-        }
-        updateSummary();
-      });
-    }
-
-    if (dom.scaleIncreaseBtn) {
-      dom.scaleIncreaseBtn.addEventListener("click", function () {
-        state.scaleManuallyAdjusted = true;
-        state.scaleTargetServings = clampInt(state.scaleTargetServings + 1, 1, 100, 1);
-        if (dom.scaleServingsInput) {
-          dom.scaleServingsInput.value = String(state.scaleTargetServings);
-        }
-        updateSummary();
-      });
-    }
-
-    if (dom.scaleServingsInput) {
-      dom.scaleServingsInput.addEventListener("input", function () {
-        state.scaleManuallyAdjusted = true;
-        state.scaleTargetServings = clampInt(dom.scaleServingsInput.value, 1, 100, 1);
-        updateSummary();
-      });
-
-      dom.scaleServingsInput.addEventListener("blur", function () {
-        state.scaleTargetServings = clampInt(dom.scaleServingsInput.value, 1, 100, 1);
-        dom.scaleServingsInput.value = String(state.scaleTargetServings);
-        updateSummary();
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     7. Image Upload & Data URL Preview
+     6. Image Upload & Data URL Preview
      ------------------------------------------------------------------------ */
   function resetImageToPlaceholder() {
     state.imageDataUrl = "";
@@ -639,7 +464,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Validation & Submission to localStorage ("forkAndShare_myRecipes")
+     7. Validation & Submission to localStorage ("forkAndShare_myRecipes")
      ------------------------------------------------------------------------ */
   function validateTitle(showError) {
     var value = dom.titleInput ? dom.titleInput.value.trim() : "";
@@ -791,7 +616,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Initialization
+     8. Initialization
      ------------------------------------------------------------------------ */
   function cacheDom() {
     dom.form = document.getElementById("share-recipe-form");
@@ -820,19 +645,6 @@
     dom.imageStatusText = document.getElementById("image-status-text");
     dom.removeImageBtn = document.getElementById("remove-image-btn");
     dom.imageError = document.getElementById("image-error");
-
-    dom.summaryDifficultyBadge = document.getElementById("summary-difficulty-badge");
-    dom.summaryTotalTime = document.getElementById("summary-total-time");
-    dom.summaryTimeBreakdown = document.getElementById("summary-time-breakdown");
-    dom.summaryIngredientCount = document.getElementById("summary-ingredient-count");
-    dom.summaryStepCount = document.getElementById("summary-step-count");
-
-    dom.scaleServingsLabel = document.getElementById("scale-servings-label");
-    dom.summaryScaleFactor = document.getElementById("summary-scale-factor");
-    dom.scaleServingsInput = document.getElementById("scale-servings-input");
-    dom.scaleDecreaseBtn = document.getElementById("scale-decrease-btn");
-    dom.scaleIncreaseBtn = document.getElementById("scale-increase-btn");
-    dom.scaledIngredientsList = document.getElementById("summary-scaled-ingredients");
   }
 
   function bindEvents() {
@@ -878,13 +690,11 @@
     cacheDom();
     bindCategoryControls();
     bindSteppers();
-    bindScalingControls();
     bindImageUpload();
     bindEvents();
 
     renderIngredients();
     renderSteps();
-    updateSummary();
   }
 
   document.addEventListener("DOMContentLoaded", init);
