@@ -4,7 +4,8 @@
  * Responsibilities:
  * 1. Render the responsive "My Recipes" card grid with the "Create New" action card
  *    always pinned first.
- * 2. Load and persist user recipes in localStorage (seeded with realistic mock data).
+ * 2. Load and persist user-created recipes in localStorage (starts empty
+ *    when no recipes exist and strips any untouched legacy seed items).
  * 3. Navigate to Submit Recipe ("share-recipe.html") on Create New click, and to
  *    Edit Recipe ("edit-recipe.html?id=...") with pre-filled recipe data on pencil
  *    icon click (stopping event propagation so card details don't open).
@@ -48,166 +49,63 @@
   ];
 
   /* ------------------------------------------------------------------------
-     2. Initial Mock Recipes Dataset
+     2. Legacy Seed Signatures (Cleaned Up Automatically If Untouched)
      ------------------------------------------------------------------------ */
-  var DEFAULT_RECIPES = [
-    {
-      id: "sandwiches",
+  var LEGACY_SEED_SIGNATURES = {
+    sandwiches: {
       title: "Sandwiches",
-      categories: ["Lunch", "Snack", "Cold"],
-      prepTime: "10 mins",
-      cookTime: "0 mins",
-      servings: 2,
       image: "../images/meal-placeholder.jpg",
-      imageAlt: "Freshly prepared garden club sandwiches plated for lunch",
       description:
-        "Crisp cucumber, vine-ripened tomato, herb cream cheese, and shaved cheddar layered between toasted whole-grain slices.",
-      ingredients: [
-        "4 slices whole-grain sandwich bread",
-        "3 tbsp herb cream cheese",
-        "1/2 cucumber, thinly sliced",
-        "1 ripe tomato, sliced",
-        "2 slices sharp cheddar cheese",
-        "Handful of baby arugula leaves",
-        "Pinch of black pepper and sea salt"
-      ],
-      steps: [
-        "Spread herb cream cheese evenly on all four slices of bread.",
-        "Layer cheddar slices, cucumber ribbons, tomato, and baby arugula on two slices.",
-        "Season lightly with salt and freshly cracked black pepper.",
-        "Top with the remaining slices, press gently, and slice diagonally before serving."
-      ]
+        "Crisp cucumber, vine-ripened tomato, herb cream cheese, and shaved cheddar layered between toasted whole-grain slices."
     },
-    {
-      id: "nankhatai",
+    nankhatai: {
       title: "Nankhatai",
-      categories: ["Dessert", "Sweet-Snack", "Snack"],
-      prepTime: "15 mins",
-      cookTime: "18 mins",
-      servings: 16,
       image: "../images/meal-placeholder.jpg",
-      imageAlt: "Traditional cardamom-scented Nankhatai shortbread cookies",
       description:
-        "Melt-in-the-mouth traditional shortbread biscuits infused with green cardamom, nutmeg, and toasted almond slivers.",
-      ingredients: [
-        "1 cup all-purpose flour",
-        "1/2 cup besan (gram flour)",
-        "2 tbsp fine semolina (sooji)",
-        "3/4 cup powdered sugar",
-        "1/2 cup clarified butter (ghee), softened",
-        "1/2 tsp green cardamom powder",
-        "1/4 tsp baking powder",
-        "2 tbsp sliced almonds for topping"
-      ],
-      steps: [
-        "Cream softened ghee and powdered sugar together until pale and fluffy.",
-        "Sift in all-purpose flour, besan, semolina, cardamom powder, and baking powder.",
-        "Gently bring together into a smooth dough without over-kneading.",
-        "Roll into small balls, flatten slightly, score a light cross, and press almond slivers on top.",
-        "Bake at 165°C (330°F) for 16–18 minutes until lightly golden at the edges; cool completely."
-      ]
+        "Melt-in-the-mouth traditional shortbread biscuits infused with green cardamom, nutmeg, and toasted almond slivers."
     },
-    {
-      id: "spinach-feta-omelette",
+    "spinach-feta-omelette": {
       title: "Spinach & Feta Omelette",
-      categories: ["Breakfast", "Hot"],
-      prepTime: "5 mins",
-      cookTime: "8 mins",
-      servings: 2,
       image: "../images/spinach-feta-omelette.jpg",
-      imageAlt: "Golden folded omelette filled with baby spinach, feta cheese, and dill",
       description:
-        "Fluffy folded eggs filled with sautéed baby spinach, tangy crumbled feta cheese, and fragrant fresh dill.",
-      ingredients: [
-        "6 large eggs",
-        "2 cups baby spinach",
-        "1/2 cup crumbled feta cheese",
-        "2 tbsp chopped fresh dill",
-        "1 tbsp olive oil",
-        "Salt and black pepper to taste"
-      ],
-      steps: [
-        "Whisk eggs with a pinch of salt, pepper, and chopped dill.",
-        "Wilt baby spinach in a warm non-stick skillet with olive oil.",
-        "Pour in the whisked eggs and cook gently until edges set.",
-        "Scatter feta over one half, fold carefully, and serve hot."
-      ]
+        "Fluffy folded eggs filled with sautéed baby spinach, tangy crumbled feta cheese, and fragrant fresh dill."
     },
-    {
-      id: "warm-berry-oat-bowl",
+    "warm-berry-oat-bowl": {
       title: "Warm Berry Oat Bowl",
-      categories: ["Breakfast", "Sweet-Snack", "Hot"],
-      prepTime: "5 mins",
-      cookTime: "10 mins",
-      servings: 2,
       image: "../images/oat-berry-bowl.jpg",
-      imageAlt: "Warm berry and honey oat bowl topped with blueberries, banana, and walnuts",
       description:
-        "Creamy rolled oats simmered with milk and topped with blueberries, banana slices, toasted walnuts, and wildflower honey.",
-      ingredients: [
-        "1 cup rolled oats",
-        "2 cups milk or oat milk",
-        "3/4 cup fresh blueberries",
-        "1 ripe banana, sliced",
-        "1/4 cup chopped walnuts",
-        "2 tbsp wildflower honey"
-      ],
-      steps: [
-        "Simmer rolled oats with milk over medium-low heat for 7–8 minutes, stirring occasionally.",
-        "Spoon into warm bowls and top with banana slices, blueberries, and walnuts.",
-        "Finish with a drizzle of wildflower honey and serve warm."
-      ]
+        "Creamy rolled oats simmered with milk and topped with blueberries, banana slices, toasted walnuts, and wildflower honey."
     },
-    {
-      id: "herb-chicken-flatbread",
+    "herb-chicken-flatbread": {
       title: "Herb Chicken Flatbread",
-      categories: ["Lunch", "Starter", "Hot"],
-      prepTime: "10 mins",
-      cookTime: "12 mins",
-      servings: 2,
       image: "../images/herb-chicken-flatbread.jpg",
-      imageAlt: "Whole-wheat flatbread topped with pesto, grilled herb chicken, arugula, and parmesan",
       description:
-        "Crisp whole-wheat flatbread brushed with basil pesto and finished with grilled herb chicken, peppery arugula, and shaved parmesan.",
-      ingredients: [
-        "2 whole-wheat flatbreads",
-        "300g grilled herb chicken breast, sliced",
-        "3 tbsp basil pesto",
-        "2 cups baby arugula",
-        "1/4 cup shaved parmesan"
-      ],
-      steps: [
-        "Warm flatbreads in a 200°C (400°F) oven for 4 minutes until lightly crisp.",
-        "Spread basil pesto across each warm flatbread and arrange sliced chicken on top.",
-        "Finish with baby arugula and shaved parmesan before slicing into shares."
-      ]
+        "Crisp whole-wheat flatbread brushed with basil pesto and finished with grilled herb chicken, peppery arugula, and shaved parmesan."
     },
-    {
-      id: "coconut-red-lentil-curry",
+    "coconut-red-lentil-curry": {
       title: "Coconut Red Lentil Curry",
-      categories: ["Dinner", "Hot"],
-      prepTime: "10 mins",
-      cookTime: "25 mins",
-      servings: 4,
       image: "../images/coconut-red-lentil-curry.jpg",
-      imageAlt: "Bowl of coconut red lentil and spinach curry served with basmati rice",
       description:
-        "Velvety red lentils simmered with coconut milk, fresh ginger, turmeric, diced tomatoes, and wilted spinach.",
-      ingredients: [
-        "1 1/2 cups red lentils, rinsed",
-        "1 can coconut milk",
-        "1 can diced tomatoes",
-        "3 cups baby spinach",
-        "2 tbsp grated fresh ginger",
-        "1 1/2 cups cooked basmati rice"
-      ],
-      steps: [
-        "Sauté fresh ginger and spices briefly, then stir in rinsed red lentils, tomatoes, and coconut milk.",
-        "Simmer gently for 20 minutes until lentils are tender and creamy.",
-        "Fold in baby spinach until wilted and serve alongside steamed basmati rice."
-      ]
+        "Velvety red lentils simmered with coconut milk, fresh ginger, turmeric, diced tomatoes, and wilted spinach."
     }
-  ];
+  };
+
+  function isUntouchedLegacySeed(recipe) {
+    if (!recipe || typeof recipe !== "object" || !recipe.id) {
+      return false;
+    }
+
+    var signature = LEGACY_SEED_SIGNATURES[recipe.id];
+    if (!signature) {
+      return false;
+    }
+
+    return (
+      recipe.title === signature.title &&
+      recipe.image === signature.image &&
+      recipe.description === signature.description
+    );
+  }
 
   /* ------------------------------------------------------------------------
      3. Application State & DOM Cache
@@ -231,20 +129,26 @@
     try {
       var raw = window.localStorage.getItem(STORAGE_KEYS.MY_RECIPES);
       if (!raw) {
-        var initial = DEFAULT_RECIPES.map(cloneRecipe);
-        window.localStorage.setItem(STORAGE_KEYS.MY_RECIPES, JSON.stringify(initial));
-        return initial;
+        return [];
       }
 
       var parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+      if (!Array.isArray(parsed)) {
+        return [];
       }
-    } catch (error) {
-      // Fall back to in-memory default mock recipes if storage is unavailable
-    }
 
-    return DEFAULT_RECIPES.map(cloneRecipe);
+      var userRecipes = parsed.filter(function (recipe) {
+        return recipe && typeof recipe === "object" && !isUntouchedLegacySeed(recipe);
+      });
+
+      if (userRecipes.length !== parsed.length) {
+        saveRecipes(userRecipes);
+      }
+
+      return userRecipes;
+    } catch (error) {
+      return [];
+    }
   }
 
   function saveRecipes(recipes) {
@@ -438,6 +342,7 @@
   }
 
   function createEmptyStateElement() {
+    var hasActiveFilters = Boolean(state.searchQuery) || state.categoryFilter !== "All";
     var emptyBox = document.createElement("div");
     emptyBox.className = "my-recipes-empty";
     emptyBox.setAttribute("role", "status");
@@ -445,15 +350,37 @@
     var iconWrap = document.createElement("span");
     iconWrap.className = "my-recipes-empty__icon";
     iconWrap.setAttribute("aria-hidden", "true");
-    iconWrap.innerHTML =
-      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
 
     var heading = document.createElement("h2");
     heading.className = "my-recipes-empty__title";
-    heading.textContent = "No matching recipes found";
 
     var copy = document.createElement("p");
     copy.className = "my-recipes-empty__copy";
+
+    emptyBox.appendChild(iconWrap);
+    emptyBox.appendChild(heading);
+    emptyBox.appendChild(copy);
+
+    if (!hasActiveFilters && state.recipes.length === 0) {
+      iconWrap.innerHTML =
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+      heading.textContent = "You don't have any recipes yet.";
+      copy.textContent =
+        "Click Create New or use the button below to upload and share your first recipe.";
+
+      var createLink = document.createElement("a");
+      createLink.href = ROUTES.createRecipe;
+      createLink.className = "btn btn-primary";
+      createLink.textContent = "Upload Your First Recipe";
+      createLink.addEventListener("click", navigateToCreateRecipe);
+      emptyBox.appendChild(createLink);
+
+      return emptyBox;
+    }
+
+    iconWrap.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
+    heading.textContent = "No recipes match your search or filter.";
 
     if (state.searchQuery && state.categoryFilter !== "All") {
       copy.textContent =
@@ -461,19 +388,17 @@
         state.searchQuery +
         '" in the ' +
         state.categoryFilter +
-        " category. Try clearing your filters or create a new recipe.";
+        " category. Reset your filters or create a new recipe.";
     } else if (state.searchQuery) {
       copy.textContent =
         'No recipes matched "' +
         state.searchQuery +
-        '". Try a different search term or create a new recipe.';
-    } else if (state.categoryFilter !== "All") {
+        '". Try a different search term or reset filters.';
+    } else {
       copy.textContent =
         "You do not have any recipes tagged under " +
         state.categoryFilter +
-        " yet. Switch categories or add a new recipe.";
-    } else {
-      copy.textContent = "You have not added any recipes yet. Use Create New to share your first dish.";
+        " yet. Switch categories or reset filters.";
     }
 
     var clearBtn = document.createElement("button");
@@ -483,13 +408,7 @@
     clearBtn.addEventListener("click", function () {
       resetFilters();
     });
-
-    emptyBox.appendChild(iconWrap);
-    emptyBox.appendChild(heading);
-    emptyBox.appendChild(copy);
-    if (state.searchQuery || state.categoryFilter !== "All") {
-      emptyBox.appendChild(clearBtn);
-    }
+    emptyBox.appendChild(clearBtn);
 
     return emptyBox;
   }
