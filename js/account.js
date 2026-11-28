@@ -101,6 +101,25 @@
     submittedCount: 0
   };
 
+  var RECIPE_IMAGE_MAP = {
+    biryani: {
+      src: "../images/recipe-chicken-biryani.jpg",
+      alt: "Overhead photograph of spiced Chicken Biryani with saffron basmati rice, caramelized onions, and fresh mint"
+    },
+    pizza: {
+      src: "../images/recipe-pizza.jpg",
+      alt: "Wood-fired Margherita Pizza with blistered sourdough crust, crushed tomato sauce, mozzarella, and fresh basil"
+    },
+    pasta: {
+      src: "../images/recipe-pasta.jpg",
+      alt: "Ceramic bowl of garlic-herb penne pasta with blistered cherry tomatoes, basil, and shaved parmesan"
+    },
+    chickpea: {
+      src: "../images/recipe-chickpea-bowl.jpg",
+      alt: "Spiced chickpea and baby spinach curry bowl with fresh coriander, lemon wedges, and warm flatbread"
+    }
+  };
+
   var SAMPLE_SAVED_RECIPES = [
     {
       id: "rec_chicken_biryani",
@@ -111,8 +130,8 @@
       difficulty: "Medium",
       author: "Ibrar ul haq",
       dietary: ["Halal", "Gluten-Free", "High-Protein"],
-      image: "../images/recipe-chicken-biryani.jpg",
-      imageAlt: "Overhead photograph of spiced Chicken Biryani with saffron basmati rice, caramelized onions, and fresh mint",
+      image: RECIPE_IMAGE_MAP.biryani.src,
+      imageAlt: RECIPE_IMAGE_MAP.biryani.alt,
       description:
         "Fragrant basmati rice layered with spiced yogurt-marinated chicken, caramelized onions, and fresh mint.",
       ingredients: [
@@ -140,8 +159,8 @@
       difficulty: "Easy",
       author: "Chef Amina",
       dietary: ["Vegetarian", "Halal"],
-      image: "../images/recipe-pizza.jpg",
-      imageAlt: "Wood-fired Margherita Pizza with blistered sourdough crust, crushed tomato sauce, mozzarella, and fresh basil",
+      image: RECIPE_IMAGE_MAP.pizza.src,
+      imageAlt: RECIPE_IMAGE_MAP.pizza.alt,
       description:
         "Crisp stone-baked sourdough crust topped with crushed San Marzano tomatoes, mozzarella, and sweet basil.",
       ingredients: [
@@ -167,8 +186,8 @@
       difficulty: "Easy",
       author: "Tariq Mahmood",
       dietary: ["Vegetarian", "Halal"],
-      image: "../images/recipe-pasta.jpg",
-      imageAlt: "Ceramic bowl of garlic-herb penne pasta with blistered cherry tomatoes, basil, and shaved parmesan",
+      image: RECIPE_IMAGE_MAP.pasta.src,
+      imageAlt: RECIPE_IMAGE_MAP.pasta.alt,
       description:
         "Silky garlic-herb penne tossed with roasted cherry tomatoes, toasted pine nuts, and aged parmesan.",
       ingredients: [
@@ -194,8 +213,8 @@
       difficulty: "Easy",
       author: "Sara Khan",
       dietary: ["Vegan", "Vegetarian", "Gluten-Free", "Halal"],
-      image: "../images/recipe-chickpea-bowl.jpg",
-      imageAlt: "Spiced chickpea and baby spinach curry bowl with fresh coriander, lemon wedges, and warm flatbread",
+      image: RECIPE_IMAGE_MAP.chickpea.src,
+      imageAlt: RECIPE_IMAGE_MAP.chickpea.alt,
       description:
         "Warm weeknight chana masala simmered with baby spinach, roasted cumin, ginger, and bright lemon.",
       ingredients: [
@@ -274,28 +293,48 @@
 
   function normalizeRecipeImagePath(path) {
     if (!path) return "";
-    if (/^images\//i.test(path)) {
-      return "../" + path;
+    if (/^\.?\/?images\//i.test(path)) {
+      return "../" + path.replace(/^\.?\//, "");
     }
     return path;
   }
 
-  function resolveRecipeImage(recipe) {
-    var fallbackSample =
-      SAMPLE_SAVED_RECIPES.find(function (sample) {
-        return (
-          sample.id === recipe.id ||
-          sample.title.toLowerCase() === String(recipe.title || "").toLowerCase()
-        );
-      }) || SAMPLE_SAVED_RECIPES[0];
+  function findMappedRecipeImage(recipe) {
+    var exactSample = SAMPLE_SAVED_RECIPES.find(function (sample) {
+      return (
+        sample.id === recipe.id ||
+        sample.title.toLowerCase() === String(recipe.title || "").toLowerCase()
+      );
+    });
+    if (exactSample) {
+      return { src: exactSample.image, alt: exactSample.imageAlt };
+    }
 
-    var rawPath = recipe.image || fallbackSample.image;
+    var text = (String(recipe.id || "") + " " + String(recipe.title || "")).toLowerCase();
+    if (text.indexOf("chickpea") !== -1 || text.indexOf("chana") !== -1) {
+      return RECIPE_IMAGE_MAP.chickpea;
+    }
+    if (text.indexOf("pizza") !== -1 || text.indexOf("margherita") !== -1) {
+      return RECIPE_IMAGE_MAP.pizza;
+    }
+    if (text.indexOf("pasta") !== -1 || text.indexOf("penne") !== -1) {
+      return RECIPE_IMAGE_MAP.pasta;
+    }
+    if (text.indexOf("biryani") !== -1) {
+      return RECIPE_IMAGE_MAP.biryani;
+    }
+    return RECIPE_IMAGE_MAP.biryani;
+  }
+
+  function resolveRecipeImage(recipe) {
+    var mapped = findMappedRecipeImage(recipe || {});
+    var rawPath = (recipe && recipe.image) || mapped.src;
     return {
       src: normalizeRecipeImagePath(rawPath),
       alt:
-        recipe.imageAlt ||
-        fallbackSample.imageAlt ||
-        (recipe.title ? recipe.title + " dish photograph" : "Fork & Share recipe photograph")
+        (recipe && recipe.imageAlt) ||
+        mapped.alt ||
+        (recipe && recipe.title ? recipe.title + " dish photograph" : "Fork & Share recipe photograph")
     };
   }
 
@@ -310,9 +349,18 @@
     if (!Array.isArray(parsed)) return [];
 
     var updated = false;
-    var hydrated = parsed.map(function (recipe) {
-      if (!recipe || recipe.image) return recipe;
+    var cleanList = parsed.filter(function (recipe) {
+      if (!recipe || typeof recipe !== "object") {
+        updated = true;
+        return false;
+      }
+      return true;
+    });
+    var hydrated = cleanList.map(function (recipe) {
       var imgInfo = resolveRecipeImage(recipe);
+      if (recipe.image === imgInfo.src && recipe.imageAlt === imgInfo.alt) {
+        return recipe;
+      }
       updated = true;
       return Object.assign({}, recipe, {
         image: imgInfo.src,
@@ -1215,6 +1263,7 @@
 
   function initSavedRecipesPage() {
     var grid = document.getElementById("saved-recipes-grid");
+    var recommendedGrid = document.getElementById("recommended-recipes-grid");
     var emptyState = document.getElementById("saved-empty-state");
     var noMatchesState = document.getElementById("saved-no-matches");
     var searchInput = document.getElementById("saved-search-input");
@@ -1239,7 +1288,7 @@
     var modalSteps = document.getElementById("modal-recipe-steps");
     var closeModalBtns = document.querySelectorAll("[data-close-recipe-modal]");
 
-    // Undo Toast
+    // Toast Feedback (Undo & Save Confirmation)
     var toastBanner = document.getElementById("saved-toast");
     var toastMsg = document.getElementById("saved-toast-msg");
     var toastUndoBtn = document.getElementById("saved-toast-undo");
@@ -1274,9 +1323,13 @@
       }
     }
 
-    function showUndoToast(removedRecipe, removedIndex) {
-      lastRemoved = { recipe: removedRecipe, index: removedIndex };
-      toastMsg.textContent = 'Removed "' + removedRecipe.title + '" from Saved Recipes.';
+    function showToast(message, undoPayload) {
+      if (!toastBanner || !toastMsg) return;
+      lastRemoved = undoPayload || null;
+      if (toastUndoBtn) {
+        toastUndoBtn.hidden = !lastRemoved;
+      }
+      toastMsg.textContent = message;
       toastBanner.hidden = false;
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () {
@@ -1285,9 +1338,17 @@
       }, 6500);
     }
 
+    function showUndoToast(removedRecipe, removedIndex) {
+      showToast(
+        'Removed "' + removedRecipe.title + '" from Saved Recipes.',
+        { recipe: removedRecipe, index: removedIndex }
+      );
+    }
+
     if (toastUndoBtn) {
       toastUndoBtn.addEventListener("click", function () {
         if (!lastRemoved) return;
+        clearTimeout(toastTimer);
         var list = getSavedRecipes();
         var insertAt = Math.min(lastRemoved.index, list.length);
         list.splice(insertAt, 0, lastRemoved.recipe);
@@ -1300,6 +1361,7 @@
 
     if (toastDismissBtn) {
       toastDismissBtn.addEventListener("click", function () {
+        clearTimeout(toastTimer);
         toastBanner.hidden = true;
         lastRemoved = null;
       });
@@ -1342,6 +1404,11 @@
 
     function closeRecipeModal() {
       recipeModal.hidden = true;
+      if (modalImage) {
+        modalImage.removeAttribute("src");
+        modalImage.alt = "";
+        modalImage.hidden = true;
+      }
     }
 
     closeModalBtns.forEach(function (btn) {
@@ -1366,7 +1433,11 @@
         }
       });
 
-      // Keep dropdown synced
+      if (categories.indexOf(state.category) === -1) {
+        state.category = "All";
+      }
+
+      // Keep dropdown and chips synced
       var currentVal = state.category;
       categorySelect.innerHTML = "";
       chipRow.innerHTML = "";
@@ -1389,9 +1460,6 @@
         chipRow.appendChild(chip);
       });
 
-      if (categories.indexOf(currentVal) === -1) {
-        state.category = "All";
-      }
       categorySelect.value = state.category;
     }
 
@@ -1430,6 +1498,22 @@
       return filtered;
     }
 
+    function saveRecipeToCollection(recipe) {
+      var all = getSavedRecipes();
+      var alreadySaved = all.some(function (r) {
+        return r.id === recipe.id;
+      });
+      if (alreadySaved) {
+        showToast('"' + recipe.title + '" is already in your Saved Recipes.');
+        return;
+      }
+      var entry = Object.assign({}, recipe, { savedAt: new Date().toISOString() });
+      all.unshift(entry);
+      setSavedRecipes(all);
+      renderAll();
+      showToast('Saved "' + recipe.title + '" to your Saved Recipes!');
+    }
+
     function removeSavedRecipe(recipeId) {
       var all = getSavedRecipes();
       var idx = all.findIndex(function (r) {
@@ -1443,9 +1527,99 @@
       showUndoToast(removed, idx);
     }
 
+    function createRecipeCard(recipe, actionConfig) {
+      var card = document.createElement("article");
+      card.className = "recipe-card";
+
+      var dietaryMarkup = (recipe.dietary || [])
+        .slice(0, 2)
+        .map(function (tag) {
+          return '<span class="pill-tag">' + escapeHTML(tag) + "</span>";
+        })
+        .join("");
+
+      card.innerHTML =
+        '<div class="recipe-thumb">' +
+        '<button type="button" class="recipe-thumb-btn" data-preview-thumb aria-label="View ' +
+        escapeHTML(recipe.title) +
+        ' recipe">' +
+        buildRecipeThumbnail(recipe) +
+        "</button>" +
+        '<span class="recipe-category-badge">' +
+        escapeHTML(recipe.category || "Homemade") +
+        "</span>" +
+        '<span class="recipe-prep-pill">' +
+        escapeHTML(recipe.prepTime || "30 mins") +
+        "</span>" +
+        "</div>" +
+        '<div class="recipe-body">' +
+        '<h3 class="recipe-title">' +
+        escapeHTML(recipe.title) +
+        "</h3>" +
+        '<p class="recipe-desc">' +
+        escapeHTML(recipe.description || "") +
+        "</p>" +
+        '<div class="recipe-meta">' +
+        "<span>By " +
+        escapeHTML(recipe.author || "Fork & Share") +
+        "</span>" +
+        "<span>Serves " +
+        escapeHTML(recipe.servings || 2) +
+        "</span>" +
+        "</div>" +
+        (dietaryMarkup
+          ? '<div class="profile-tags" style="margin-bottom:0.85rem">' + dietaryMarkup + "</div>"
+          : "") +
+        '<div class="recipe-actions">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-view-recipe="' +
+        escapeHTML(recipe.id) +
+        '">View Recipe</button>' +
+        '<button type="button" class="btn ' +
+        actionConfig.buttonClass +
+        ' btn-sm" data-secondary-action' +
+        (actionConfig.disabled ? " disabled" : "") +
+        ">" +
+        escapeHTML(actionConfig.label) +
+        "</button>" +
+        "</div>" +
+        "</div>";
+
+      card.querySelector("[data-preview-thumb]").addEventListener("click", function () {
+        openRecipeModal(recipe);
+      });
+      card.querySelector("[data-view-recipe]").addEventListener("click", function () {
+        openRecipeModal(recipe);
+      });
+      if (!actionConfig.disabled && typeof actionConfig.onClick === "function") {
+        card.querySelector("[data-secondary-action]").addEventListener("click", actionConfig.onClick);
+      }
+
+      return card;
+    }
+
+    function renderRecommendations(savedRecipes) {
+      if (!recommendedGrid) return;
+      recommendedGrid.innerHTML = "";
+      SAMPLE_SAVED_RECIPES.forEach(function (recipe) {
+        var isSaved = savedRecipes.some(function (item) {
+          return item.id === recipe.id;
+        });
+        var card = createRecipeCard(recipe, {
+          label: isSaved ? "Saved ✓" : "Save Recipe",
+          buttonClass: isSaved ? "btn-saved-done" : "btn-secondary",
+          disabled: isSaved,
+          onClick: function () {
+            saveRecipeToCollection(recipe);
+          }
+        });
+        recommendedGrid.appendChild(card);
+      });
+    }
+
     function renderAll() {
       var allRecipes = getSavedRecipes();
       syncCategoryChips(allRecipes);
+      renderRecommendations(allRecipes);
 
       if (headerCountBadge) {
         headerCountBadge.textContent =
@@ -1480,58 +1654,14 @@
       grid.innerHTML = "";
 
       visible.forEach(function (recipe) {
-        var card = document.createElement("article");
-        card.className = "recipe-card";
-
-        var dietaryMarkup = (recipe.dietary || [])
-          .slice(0, 2)
-          .map(function (tag) {
-            return '<span class="pill-tag">' + escapeHTML(tag) + "</span>";
-          })
-          .join("");
-
-        card.innerHTML =
-          '<div class="recipe-thumb">' +
-          buildRecipeThumbnail(recipe) +
-          '<span class="recipe-category-badge">' +
-          escapeHTML(recipe.category || "Homemade") +
-          "</span>" +
-          "</div>" +
-          '<div class="recipe-body">' +
-          '<h2 class="recipe-title">' +
-          escapeHTML(recipe.title) +
-          "</h2>" +
-          '<p class="recipe-desc">' +
-          escapeHTML(recipe.description || "") +
-          "</p>" +
-          '<div class="recipe-meta">' +
-          "<span>Prep: " +
-          escapeHTML(recipe.prepTime || "30 mins") +
-          "</span>" +
-          "<span>Serves " +
-          escapeHTML(recipe.servings || 2) +
-          "</span>" +
-          "</div>" +
-          (dietaryMarkup
-            ? '<div class="profile-tags" style="margin-bottom:0.85rem">' + dietaryMarkup + "</div>"
-            : "") +
-          '<div class="recipe-actions">' +
-          '<button type="button" class="btn btn-primary btn-sm" data-view-recipe="' +
-          escapeHTML(recipe.id) +
-          '">View Recipe</button>' +
-          '<button type="button" class="btn btn-danger-outline btn-sm" data-remove-recipe="' +
-          escapeHTML(recipe.id) +
-          '">Remove</button>' +
-          "</div>" +
-          "</div>";
-
-        card.querySelector("[data-view-recipe]").addEventListener("click", function () {
-          openRecipeModal(recipe);
+        var card = createRecipeCard(recipe, {
+          label: "Remove",
+          buttonClass: "btn-danger-outline",
+          disabled: false,
+          onClick: function () {
+            removeSavedRecipe(recipe.id);
+          }
         });
-        card.querySelector("[data-remove-recipe]").addEventListener("click", function () {
-          removeSavedRecipe(recipe.id);
-        });
-
         grid.appendChild(card);
       });
     }
@@ -1570,6 +1700,9 @@
 
     if (restoreSamplesBtn) {
       restoreSamplesBtn.addEventListener("click", function () {
+        clearTimeout(toastTimer);
+        lastRemoved = null;
+        if (toastBanner) toastBanner.hidden = true;
         setSavedRecipes(SAMPLE_SAVED_RECIPES.slice());
         renderAll();
       });
