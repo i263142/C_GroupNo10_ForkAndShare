@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add a New Recipe | FORK &amp; SHARE</title>
+  <!-- Shared Design System Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Page-Specific Styles for Submit Recipe -->
+  <link rel="stylesheet" href="../css/share-recipe.css">
+</head>
+<body>
+  <!-- Design 1: Brand Header + Design 2: Responsive Primary Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html">
+        <span class="brand-name">FORK &amp; SHARE</span>
+        <span class="brand-tagline">Recipe Sharing Hub</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <div class="container">
+        <ul id="primary-nav" class="nav-list" data-nav-menu>
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="explore.html">Explore</a></li>
+          <li><a class="nav-link" href="categories.html">Categories</a></li>
+          <li><a class="nav-link" href="meal-planner.html">Meal Planner</a></li>
+          <li><a class="nav-link is-active" href="share-recipe.html" aria-current="page">Share a Recipe</a></li>
+          <li><a class="nav-link" href="community.html">Community</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main" id="share-recipe-page">
+    <div class="container">
+      <!-- Top Bar: Back link + Page Heading -->
+      <div class="share-topbar">
+        <a class="share-back-link" href="my-recipes.html">&lt; Back to My Recipes</a>
+        <h1 class="section-title share-heading">Add a New Recipe</h1>
+      </div>
+
+      <div class="share-layout">
+        <!-- Left Column: Recipe Submission Form -->
+        <form id="share-recipe-form" class="share-form" novalidate>
+          <div id="form-error-banner" class="form-banner form-banner--error" role="alert" hidden></div>
+
+          <!-- Categories -->
+          <section class="card form-card" aria-labelledby="categories-label">
+            <div class="form-field-header">
+              <h2 id="categories-label" class="form-section-title">
+                Categories <span class="required-mark" aria-hidden="true">*</span>
+              </h2>
+              <span class="field-hint">Select one or more tags</span>
+            </div>
+
+            <div class="category-pills" id="primary-category-pills" role="group" aria-label="Primary recipe categories">
+              <button type="button" class="pill-toggle" data-category="Breakfast" aria-pressed="false">Breakfast</button>
+              <button type="button" class="pill-toggle" data-category="Lunch" aria-pressed="false">Lunch</button>
+              <button type="button" class="pill-toggle" data-category="Snack" aria-pressed="false">Snack</button>
+              <button type="button" class="pill-toggle" data-category="Dinner" aria-pressed="false">Dinner</button>
+              <button type="button" class="pill-toggle" data-category="Starter" aria-pressed="false">Starter</button>
+              <button type="button" class="pill-toggle" data-category="Dessert" aria-pressed="false">Dessert</button>
+              <button type="button" class="pill-toggle" data-category="Sweet-Snack" aria-pressed="false">Sweet-Snack</button>
+              <button type="button" class="pill-toggle" data-category="Hot" aria-pressed="false">Hot</button>
+              <button type="button" class="pill-toggle" data-category="Cold" aria-pressed="false">Cold</button>
+            </div>
+
+            <div class="more-tags-wrap">
+              <button
+                type="button"
+                id="toggle-more-tags"
+                class="more-tags-btn"
+                aria-expanded="false"
+                aria-controls="extra-category-pills"
+              >
+                Show more
+              </button>
+
+              <div
+                id="extra-category-pills"
+                class="category-pills category-pills--extra"
+                role="group"
+                aria-label="Additional recipe tags"
+                hidden
+              >
+                <button type="button" class="pill-toggle" data-category="Vegetarian" aria-pressed="false">Vegetarian</button>
+                <button type="button" class="pill-toggle" data-category="High-Protein" aria-pressed="false">High-Protein</button>
+                <button type="button" class="pill-toggle" data-category="Quick &amp; Easy" aria-pressed="false">Quick &amp; Easy</button>
+              </div>
+            </div>
+
+            <p id="categories-error" class="field-error" role="alert" hidden></p>
+          </section>
+
+          <!-- Dish Title -->
+          <section class="card form-card" aria-labelledby="title-label">
+            <label id="title-label" class="form-section-title" for="recipe-title">
+              Recipe Title <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="recipe-title"
+              name="title"
+              class="text-input"
+              placeholder="Enter dish name"
+              maxlength="120"
+              autocomplete="off"
+              required
+              aria-describedby="title-error"
+            >
+            <p id="title-error" class="field-error" role="alert" hidden></p>
+          </section>
+
+          <!-- Servings & Time Steppers -->
+          <section class="card form-card" aria-labelledby="timing-label">
+            <h2 id="timing-label" class="form-section-title">Servings &amp; Time</h2>
+            <div class="steppers-grid">
+              <!-- No. of servings -->
+              <div class="stepper-field">
+                <label class="stepper-label" for="recipe-servings">No. of servings</label>
+                <div class="stepper-control">
+                  <button
+                    type="button"
+                    class="stepper-btn"
+                    data-stepper-target="recipe-servings"
+                    data-stepper-delta="-1"
+                    aria-label="Decrease servings"
+                  >-</button>
+                  <input
+                    type="number"
+                    id="recipe-servings"
+                    name="servings"
+                    class="stepper-input"
+                    min="1"
+                    max="50"
+                    step="1"
+                    value="4"
+                  >
+                  <button
+                    type="button"
+                    class="stepper-btn"
+                    data-stepper-target="recipe-servings"
+                    data-stepper-delta="1"
+                    aria-label="Increase servings"
+                  >+</button>
+                </div>
+              </div>
+
+              <!-- Prep time -->
+              <div class="stepper-field">
+                <label class="stepper-label" for="recipe-prep-time">Prep time (mins)</label>
+                <div class="stepper-control">
+                  <button
+                    type="button"
+                    class="stepper-btn"
+                    data-stepper-target="recipe-prep-time"
+                    data-stepper-delta="-5"
+                    aria-label="Decrease prep time by 5 minutes"
+                  >-</button>
+                  <input
+                    type="number"
+                    id="recipe-prep-time"
+                    name="prepTime"
+                    class="stepper-input"
+                    min="0"
+                    max="1440"
+                    step="5"
+                    value="10"
+                  >
+                  <button
+                    type="button"
+                    class="stepper-btn"
+                    data-stepper-target="recipe-prep-time"
+                    data-stepper-delta="5"
+                    aria-label="Increase prep time by 5 minutes"
+                  >+</button>
+                </div>
+              </div>
+
+              <!-- Optional Cook time -->
+              <div class="stepper-field">
+                <label class="stepper-label" for="recipe-cook-time">Cook time (mins, optional)</label>
+                <div class="stepper-control">
+                  <button
+                    type="button"
+                    class="stepper-btn"
+                    data-stepper-target="recipe-cook-time"
+                    data-stepper-delta="-5"
+                    aria-label="Decrease cook time by 5 minutes"
+                  >-</button>
+                  <input
+                    type="number"
+                    id="recipe-cook-time"
+                    name="cookTime"
+                    class="stepper-input"
+                    min="0"
+                    max="1440"
+                    step="5"
+                    value="0"
+                  >
+                  <button
+                    type="button"
+                    class="stepper-btn"
+                    data-stepper-target="recipe-cook-time"
+                    data-stepper-delta="5"
+                    aria-label="Increase cook time by 5 minutes"
+                  >+</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dynamic Ingredients List -->
+          <section class="card form-card" aria-labelledby="ingredients-label">
+            <div class="form-field-header">
+              <h2 id="ingredients-label" class="form-section-title">
+                Ingredients <span class="required-mark" aria-hidden="true">*</span>
+              </h2>
+              <span class="field-hint">Add ingredient name, quantity, and unit</span>
+            </div>
+
+            <div class="ingredient-columns-head" aria-hidden="true">
+              <span>Name</span>
+              <span>Qty</span>
+              <span>Unit</span>
+              <span></span>
+            </div>
+
+            <div id="ingredients-list" class="dynamic-list"></div>
+
+            <button type="button" id="add-ingredient-btn" class="btn btn-outline add-row-btn">
+              + Add new
+            </button>
+
+            <p id="ingredients-error" class="field-error" role="alert" hidden></p>
+          </section>
+
+          <!-- Dynamic Preparation Steps -->
+          <section class="card form-card" aria-labelledby="steps-label">
+            <div class="form-field-header">
+              <h2 id="steps-label" class="form-section-title">
+                Preparation Steps <span class="required-mark" aria-hidden="true">*</span>
+              </h2>
+              <span class="field-hint">Use ^ / v to reorder steps</span>
+            </div>
+
+            <ol id="steps-list" class="steps-list"></ol>
+
+            <button type="button" id="add-step-btn" class="btn btn-outline add-row-btn">
+              + Add new
+            </button>
+
+            <p id="steps-error" class="field-error" role="alert" hidden></p>
+          </section>
+
+          <!-- Image Upload & Preview -->
+          <section class="card form-card" aria-labelledby="image-label">
+            <div class="form-field-header">
+              <h2 id="image-label" class="form-section-title">Recipe Photo (Optional)</h2>
+              <span class="field-hint">Defaults to placeholder if omitted</span>
+            </div>
+
+            <div class="image-upload-wrap">
+              <div class="image-preview-box">
+                <img
+                  id="image-preview-img"
+                  class="image-preview-img"
+                  src="../images/meal-placeholder.jpg"
+                  alt="Recipe image preview"
+                >
+              </div>
+
+              <div class="image-upload-controls">
+                <label for="recipe-image-input" class="btn btn-secondary file-upload-label">
+                  Choose Image
+                </label>
+                <input
+                  type="file"
+                  id="recipe-image-input"
+                  name="image"
+                  class="sr-only"
+                  accept="image/*"
+                >
+                <p id="image-status-text" class="image-status-text">
+                  No file chosen &mdash; default placeholder image will be used.
+                </p>
+                <button type="button" id="remove-image-btn" class="btn btn-outline btn-sm" hidden>
+                  Remove photo
+                </button>
+                <p id="image-error" class="field-error" role="alert" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Submit Actions -->
+          <div class="form-actions">
+            <a href="my-recipes.html" class="btn btn-outline">Cancel</a>
+            <button type="submit" id="submit-recipe-btn" class="btn btn-primary">Submit</button>
+          </div>
+        </form>
+
+        <!-- Right Column: Live Logic & Calculation Summary Box -->
+        <aside class="summary-sidebar" aria-labelledby="summary-heading">
+          <div class="card summary-card">
+            <div class="summary-card-header">
+              <h2 id="summary-heading" class="form-section-title">Recipe Summary</h2>
+              <span id="summary-difficulty-badge" class="difficulty-badge difficulty-badge--easy">Easy</span>
+            </div>
+
+            <dl class="summary-stats">
+              <div class="summary-stat">
+                <dt>Total Time</dt>
+                <dd id="summary-total-time">10 mins</dd>
+              </div>
+              <div class="summary-stat">
+                <dt>Prep / Cook</dt>
+                <dd id="summary-time-breakdown">10m prep &middot; 0m cook</dd>
+              </div>
+              <div class="summary-stat">
+                <dt>Ingredients</dt>
+                <dd id="summary-ingredient-count">0 valid</dd>
+              </div>
+              <div class="summary-stat">
+                <dt>Steps</dt>
+                <dd id="summary-step-count">0 steps</dd>
+              </div>
+            </dl>
+
+            <hr class="summary-divider">
+
+            <div class="scaling-box">
+              <div class="scaling-header">
+                <label class="scaling-title" for="scale-servings-input">
+                  Preview Scaling for <span id="scale-servings-label">4</span> Servings
+                </label>
+                <span id="summary-scale-factor" class="scale-factor-badge">1x</span>
+              </div>
+
+              <div class="stepper-control stepper-control--compact">
+                <button
+                  type="button"
+                  id="scale-decrease-btn"
+                  class="stepper-btn"
+                  aria-label="Decrease preview servings"
+                >-</button>
+                <input
+                  type="number"
+                  id="scale-servings-input"
+                  class="stepper-input"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="4"
+                >
+                <button
+                  type="button"
+                  id="scale-increase-btn"
+                  class="stepper-btn"
+                  aria-label="Increase preview servings"
+                >+</button>
+              </div>
+
+              <ul id="summary-scaled-ingredients" class="scaled-ingredients-list" aria-live="polite">
+                <li class="scaled-ingredients-empty">
+                  Add an ingredient with a quantity to preview scaled measurements.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Design 3: Community Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">FORK &amp; SHARE</span>
+
+      <ul class="footer-links" aria-label="Footer Navigation">
+        <li><a class="footer-link" href="../index.html#about">About</a></li>
+        <li><a class="footer-link" href="../index.html#contact">Contact</a></li>
+        <li><a class="footer-link" href="community.html">Community</a></li>
+      </ul>
+
+      <p class="footer-copy">&copy; 2026 FORK &amp; SHARE</p>
+    </div>
+  </footer>
+
+  <script src="../js/shared.js" defer></script>
+  <script src="../js/share-recipe.js" defer></script>
+</body>
+</html>

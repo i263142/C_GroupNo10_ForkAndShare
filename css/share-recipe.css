@@ -1,0 +1,661 @@
+/* ==========================================================================
+   FORK & SHARE — Submit Recipe Page Styles (pages/share-recipe.html)
+   Built on top of css/style.css design tokens and shared conventions.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Top Bar & Page Layout
+   -------------------------------------------------------------------------- */
+.share-topbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.share-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  background-color: #fbf6ee;
+  color: var(--forest-green);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.share-back-link:hover {
+  background-color: var(--warm-peach);
+  border-color: var(--dark-brown);
+  color: var(--dark-brown);
+}
+
+.share-heading {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.share-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.share-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-card {
+  background-color: #fbf6ee;
+}
+
+.form-field-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-section-title {
+  display: block;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--forest-green);
+}
+
+.form-field-header .form-section-title {
+  margin-bottom: 0;
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--sage-green);
+  font-weight: 600;
+}
+
+.required-mark {
+  color: #9e2a2b;
+}
+
+/* --------------------------------------------------------------------------
+   2. Inputs, Validation & Error Banners
+   -------------------------------------------------------------------------- */
+.text-input,
+.select-input,
+.step-textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--dark-brown);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.text-input:focus,
+.select-input:focus,
+.step-textarea:focus,
+.stepper-input:focus {
+  border-color: var(--forest-green);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(53, 76, 55, 0.16);
+}
+
+.is-invalid,
+[aria-invalid="true"] {
+  border-color: #9e2a2b !important;
+  box-shadow: 0 0 0 3px rgba(158, 42, 43, 0.12);
+}
+
+.field-error {
+  margin: 0.55rem 0 0;
+  color: #9e2a2b;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form-banner {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.form-banner--error {
+  background-color: #fdf2f2;
+  border: 1.5px solid #9e2a2b;
+  color: #7f1d1d;
+}
+
+/* --------------------------------------------------------------------------
+   3. Category Pill Toggles & Show More
+   -------------------------------------------------------------------------- */
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.category-pills--extra {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(135, 150, 109, 0.45);
+}
+
+.pill-toggle {
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--sage-green);
+  border-radius: 999px;
+  background-color: var(--cream);
+  color: var(--forest-green);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.pill-toggle:hover {
+  background-color: var(--warm-peach);
+  border-color: var(--dark-brown);
+  color: var(--dark-brown);
+}
+
+.pill-toggle.is-selected,
+.pill-toggle[aria-pressed="true"] {
+  background-color: var(--forest-green);
+  border-color: var(--forest-green);
+  color: var(--cream);
+}
+
+.more-tags-wrap {
+  margin-top: 0.75rem;
+}
+
+.more-tags-btn {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--forest-green);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.more-tags-btn:hover {
+  background-color: var(--warm-peach);
+  color: var(--dark-brown);
+}
+
+/* --------------------------------------------------------------------------
+   4. Servings & Time Steppers
+   -------------------------------------------------------------------------- */
+.steppers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stepper-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stepper-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--dark-brown);
+}
+
+.stepper-control {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.stepper-btn {
+  width: 40px;
+  min-height: 40px;
+  border: 0;
+  background-color: var(--cream);
+  color: var(--forest-green);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background-color: var(--warm-peach);
+  color: var(--dark-brown);
+}
+
+.stepper-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stepper-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0.45rem 0.35rem;
+  border: 0;
+  border-inline: 1px solid rgba(135, 150, 109, 0.35);
+  background-color: #ffffff;
+  color: var(--dark-brown);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   5. Dynamic Ingredients & Preparation Steps
+   -------------------------------------------------------------------------- */
+.ingredient-columns-head {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 90px 108px 40px;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sage-green);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dynamic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 90px 108px 40px;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.row-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--forest-green);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.row-icon-btn:hover:not(:disabled) {
+  background-color: var(--warm-peach);
+  border-color: var(--dark-brown);
+  color: var(--dark-brown);
+}
+
+.row-icon-btn--remove:hover:not(:disabled) {
+  background-color: #fdf2f2;
+  border-color: #9e2a2b;
+  color: #9e2a2b;
+}
+
+.row-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: start;
+}
+
+.step-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 0.25rem;
+  border-radius: 50%;
+  background-color: var(--forest-green);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.step-textarea {
+  resize: vertical;
+  min-height: 62px;
+}
+
+.step-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.1rem;
+}
+
+.add-row-btn {
+  margin-top: 0.85rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Image Upload & Preview
+   -------------------------------------------------------------------------- */
+.image-upload-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.image-preview-box {
+  width: 160px;
+  height: 120px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid var(--sage-green);
+  background-color: var(--cream);
+  flex-shrink: 0;
+}
+
+.image-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-upload-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  flex: 1;
+  min-width: 210px;
+}
+
+.file-upload-label {
+  cursor: pointer;
+}
+
+.image-status-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--dark-brown);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Form Actions
+   -------------------------------------------------------------------------- */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Live Logic & Calculation Summary Sidebar
+   -------------------------------------------------------------------------- */
+.summary-sidebar {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.summary-card {
+  background-color: #ffffff;
+  border: 1.5px solid var(--sage-green);
+  box-shadow: 0 6px 20px rgba(73, 58, 48, 0.08);
+}
+
+.summary-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.summary-card-header .form-section-title {
+  margin-bottom: 0;
+}
+
+.difficulty-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.difficulty-badge--easy {
+  background-color: #e6efe2;
+  color: var(--forest-green);
+  border: 1px solid var(--sage-green);
+}
+
+.difficulty-badge--medium {
+  background-color: #f9ebd9;
+  color: #6b4423;
+  border: 1px solid var(--warm-peach);
+}
+
+.difficulty-badge--advanced {
+  background-color: #f8e3e3;
+  color: #7f1d1d;
+  border: 1px solid #c97b7b;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.summary-stat {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--cream);
+  border: 1px solid rgba(135, 150, 109, 0.35);
+}
+
+.summary-stat dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sage-green);
+}
+
+.summary-stat dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--forest-green);
+}
+
+.summary-divider {
+  border: 0;
+  border-top: 1px solid rgba(135, 150, 109, 0.4);
+  margin: 1.1rem 0;
+}
+
+.scaling-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.scaling-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.scaling-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--forest-green);
+}
+
+.scale-factor-badge {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--warm-peach);
+  color: var(--dark-brown);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.stepper-control--compact .stepper-btn {
+  width: 36px;
+  min-height: 36px;
+}
+
+.scaled-ingredients-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.scaled-ingredient-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: #fbf6ee;
+  font-size: 0.88rem;
+}
+
+.scaled-ingredient-qty {
+  font-weight: 700;
+  color: var(--forest-green);
+  white-space: nowrap;
+}
+
+.scaled-ingredients-empty {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: #fbf6ee;
+  font-size: 0.86rem;
+  color: var(--sage-green);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 920px) {
+  .share-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .steppers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ingredient-columns-head {
+    display: none;
+  }
+
+  .ingredient-row {
+    grid-template-columns: 1fr 1fr;
+    padding: 0.75rem;
+    border: 1px solid rgba(135, 150, 109, 0.4);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+  }
+
+  .ingredient-name-input {
+    grid-column: 1 / -1;
+  }
+
+  .ingredient-remove-btn {
+    justify-self: end;
+  }
+
+  .step-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+
+  .step-row-controls {
+    grid-column: 2 / -1;
+  }
+}
