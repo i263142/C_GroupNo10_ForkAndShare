@@ -113,12 +113,36 @@
   /* ------------------------------------------------------------------------
      2. Categories & "Show more" Tags
      ------------------------------------------------------------------------ */
+  function setExtraTagsExpanded(expanded) {
+    if (!dom.toggleMoreTagsBtn || !dom.extraTagsContainer) {
+      return;
+    }
+    var isExpanded = Boolean(expanded);
+    dom.toggleMoreTagsBtn.setAttribute("aria-expanded", String(isExpanded));
+    dom.toggleMoreTagsBtn.textContent = isExpanded ? "Show less" : "Show more";
+    dom.extraTagsContainer.hidden = !isExpanded;
+    dom.extraTagsContainer.classList.toggle("is-hidden", !isExpanded);
+  }
+
+  function findCategoryIndex(list, category) {
+    var target = String(category || "").trim().toLowerCase();
+    for (var i = 0; i < list.length; i += 1) {
+      if (String(list[i] || "").trim().toLowerCase() === target) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
   function bindCategoryControls() {
     var pills = document.querySelectorAll(".pill-toggle[data-category]");
     Array.prototype.forEach.call(pills, function (pill) {
       pill.addEventListener("click", function () {
-        var category = pill.getAttribute("data-category");
-        var index = state.selectedCategories.indexOf(category);
+        var category = (pill.getAttribute("data-category") || "").trim();
+        if (!category || category.toLowerCase() === "all") {
+          return;
+        }
+        var index = findCategoryIndex(state.selectedCategories, category);
 
         if (index === -1) {
           state.selectedCategories.push(category);
@@ -137,12 +161,10 @@
     });
 
     if (dom.toggleMoreTagsBtn && dom.extraTagsContainer) {
+      setExtraTagsExpanded(false);
       dom.toggleMoreTagsBtn.addEventListener("click", function () {
         var isExpanded = dom.toggleMoreTagsBtn.getAttribute("aria-expanded") === "true";
-        var nextExpanded = !isExpanded;
-        dom.toggleMoreTagsBtn.setAttribute("aria-expanded", String(nextExpanded));
-        dom.toggleMoreTagsBtn.textContent = nextExpanded ? "Show less" : "Show more";
-        dom.extraTagsContainer.hidden = !nextExpanded;
+        setExtraTagsExpanded(!isExpanded);
       });
     }
   }

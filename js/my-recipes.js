@@ -42,10 +42,46 @@
     "Snack",
     "Dinner",
     "Starter",
+    "Main Course",
     "Dessert",
     "Sweet-Snack",
+    "Soups",
+    "Drinks",
     "Hot",
-    "Cold"
+    "Cold",
+    "Vegetarian",
+    "Vegan",
+    "Halal",
+    "Gluten-Free",
+    "Dairy-Free",
+    "High-Protein",
+    "Low-Carb",
+    "Quick & Easy",
+    "30-Min",
+    "One-Pot",
+    "Pakistani",
+    "South Asian",
+    "Indian",
+    "Italian",
+    "Asian",
+    "Mexican",
+    "Eid"
+  ];
+
+  var KNOWN_EXTRA_TAGS = [
+    "Nut-Free",
+    "Keto",
+    "Comfort",
+    "Baking",
+    "Brunch",
+    "Weeknight",
+    "American",
+    "Mediterranean",
+    "Winter",
+    "Summer",
+    "Spring",
+    "Autumn",
+    "Monsoon"
   ];
 
   /* ------------------------------------------------------------------------
@@ -165,8 +201,10 @@
     }
 
     var trimmed = value.trim();
-    var matched = CATEGORIES.find(function (cat) {
-      return cat.toLowerCase() === trimmed.toLowerCase();
+    var target = trimmed.toLowerCase();
+    var allKnown = CATEGORIES.concat(KNOWN_EXTRA_TAGS);
+    var matched = allKnown.find(function (cat) {
+      return cat.toLowerCase() === target;
     });
 
     return matched || "All";
@@ -197,26 +235,46 @@
      5. Filtering Logic
      ------------------------------------------------------------------------ */
   function getRecipeCategories(recipe) {
+    var rawList = [];
     if (Array.isArray(recipe.categories) && recipe.categories.length > 0) {
-      return recipe.categories;
+      rawList = rawList.concat(recipe.categories);
+    }
+    if (Array.isArray(recipe.tags) && recipe.tags.length > 0) {
+      rawList = rawList.concat(recipe.tags);
     }
     if (typeof recipe.category === "string" && recipe.category.trim()) {
-      return [recipe.category.trim()];
+      rawList.push(recipe.category.trim());
     }
-    return [];
+
+    var seen = {};
+    return rawList
+      .map(function (cat) {
+        return typeof cat === "string" ? cat.trim() : "";
+      })
+      .filter(function (cat) {
+        if (!cat) {
+          return false;
+        }
+        var key = cat.toLowerCase();
+        if (key === "all" || seen[key]) {
+          return false;
+        }
+        seen[key] = true;
+        return true;
+      });
   }
 
   function filterRecipes() {
     var query = state.searchQuery.trim().toLowerCase();
-    var activeCategory = state.categoryFilter;
+    var activeCategory = state.categoryFilter.trim().toLowerCase();
 
     return state.recipes.filter(function (recipe) {
       var categories = getRecipeCategories(recipe);
 
       var matchesCategory =
-        activeCategory === "All" ||
+        activeCategory === "all" ||
         categories.some(function (cat) {
-          return cat.toLowerCase() === activeCategory.toLowerCase();
+          return cat.toLowerCase() === activeCategory;
         });
 
       if (!matchesCategory) {
@@ -497,11 +555,12 @@
 
     dom.categoriesBar.innerHTML = "";
     CATEGORIES.forEach(function (category) {
+      var isActive = state.categoryFilter.toLowerCase() === category.toLowerCase();
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "category-chip" + (state.categoryFilter === category ? " is-active" : "");
+      btn.className = "category-chip" + (isActive ? " is-active" : "");
       btn.textContent = category;
-      btn.setAttribute("aria-pressed", String(state.categoryFilter === category));
+      btn.setAttribute("aria-pressed", String(isActive));
       btn.addEventListener("click", function () {
         setCategoryFilter(category);
       });
