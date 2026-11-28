@@ -74,8 +74,11 @@
               <button type="button" class="pill-toggle" data-category="Snack" aria-pressed="false">Snack</button>
               <button type="button" class="pill-toggle" data-category="Dinner" aria-pressed="false">Dinner</button>
               <button type="button" class="pill-toggle" data-category="Starter" aria-pressed="false">Starter</button>
+              <button type="button" class="pill-toggle" data-category="Main Course" aria-pressed="false">Main Course</button>
               <button type="button" class="pill-toggle" data-category="Dessert" aria-pressed="false">Dessert</button>
               <button type="button" class="pill-toggle" data-category="Sweet-Snack" aria-pressed="false">Sweet-Snack</button>
+              <button type="button" class="pill-toggle" data-category="Soups" aria-pressed="false">Soups</button>
+              <button type="button" class="pill-toggle" data-category="Drinks" aria-pressed="false">Drinks</button>
               <button type="button" class="pill-toggle" data-category="Hot" aria-pressed="false">Hot</button>
               <button type="button" class="pill-toggle" data-category="Cold" aria-pressed="false">Cold</button>
             </div>
@@ -93,14 +96,51 @@
 
               <div
                 id="extra-category-pills"
-                class="category-pills category-pills--extra"
-                role="group"
+                class="category-pills--extra is-hidden"
                 aria-label="Additional recipe tags"
                 hidden
               >
-                <button type="button" class="pill-toggle" data-category="Vegetarian" aria-pressed="false">Vegetarian</button>
-                <button type="button" class="pill-toggle" data-category="High-Protein" aria-pressed="false">High-Protein</button>
-                <button type="button" class="pill-toggle" data-category="Quick &amp; Easy" aria-pressed="false">Quick &amp; Easy</button>
+                <div class="tag-subgroup">
+                  <h3 class="tag-subgroup-title">Dietary &amp; Prep</h3>
+                  <div class="category-pills" role="group" aria-label="Dietary and prep tags">
+                    <button type="button" class="pill-toggle" data-category="Vegetarian" aria-pressed="false">Vegetarian</button>
+                    <button type="button" class="pill-toggle" data-category="Vegan" aria-pressed="false">Vegan</button>
+                    <button type="button" class="pill-toggle" data-category="Halal" aria-pressed="false">Halal</button>
+                    <button type="button" class="pill-toggle" data-category="Gluten-Free" aria-pressed="false">Gluten-Free</button>
+                    <button type="button" class="pill-toggle" data-category="Dairy-Free" aria-pressed="false">Dairy-Free</button>
+                    <button type="button" class="pill-toggle" data-category="High-Protein" aria-pressed="false">High-Protein</button>
+                    <button type="button" class="pill-toggle" data-category="Low-Carb" aria-pressed="false">Low-Carb</button>
+                    <button type="button" class="pill-toggle" data-category="Nut-Free" aria-pressed="false">Nut-Free</button>
+                    <button type="button" class="pill-toggle" data-category="Keto" aria-pressed="false">Keto</button>
+                    <button type="button" class="pill-toggle" data-category="Quick &amp; Easy" aria-pressed="false">Quick &amp; Easy</button>
+                    <button type="button" class="pill-toggle" data-category="30-Min" aria-pressed="false">30-Min</button>
+                    <button type="button" class="pill-toggle" data-category="Comfort" aria-pressed="false">Comfort</button>
+                    <button type="button" class="pill-toggle" data-category="One-Pot" aria-pressed="false">One-Pot</button>
+                    <button type="button" class="pill-toggle" data-category="Baking" aria-pressed="false">Baking</button>
+                    <button type="button" class="pill-toggle" data-category="Brunch" aria-pressed="false">Brunch</button>
+                    <button type="button" class="pill-toggle" data-category="Weeknight" aria-pressed="false">Weeknight</button>
+                  </div>
+                </div>
+
+                <div class="tag-subgroup">
+                  <h3 class="tag-subgroup-title">Cuisines &amp; Seasons</h3>
+                  <div class="category-pills" role="group" aria-label="Cuisine and season tags">
+                    <button type="button" class="pill-toggle" data-category="Pakistani" aria-pressed="false">Pakistani</button>
+                    <button type="button" class="pill-toggle" data-category="South Asian" aria-pressed="false">South Asian</button>
+                    <button type="button" class="pill-toggle" data-category="Indian" aria-pressed="false">Indian</button>
+                    <button type="button" class="pill-toggle" data-category="Italian" aria-pressed="false">Italian</button>
+                    <button type="button" class="pill-toggle" data-category="Asian" aria-pressed="false">Asian</button>
+                    <button type="button" class="pill-toggle" data-category="Mexican" aria-pressed="false">Mexican</button>
+                    <button type="button" class="pill-toggle" data-category="American" aria-pressed="false">American</button>
+                    <button type="button" class="pill-toggle" data-category="Mediterranean" aria-pressed="false">Mediterranean</button>
+                    <button type="button" class="pill-toggle" data-category="Winter" aria-pressed="false">Winter</button>
+                    <button type="button" class="pill-toggle" data-category="Summer" aria-pressed="false">Summer</button>
+                    <button type="button" class="pill-toggle" data-category="Spring" aria-pressed="false">Spring</button>
+                    <button type="button" class="pill-toggle" data-category="Autumn" aria-pressed="false">Autumn</button>
+                    <button type="button" class="pill-toggle" data-category="Monsoon" aria-pressed="false">Monsoon</button>
+                    <button type="button" class="pill-toggle" data-category="Eid" aria-pressed="false">Eid</button>
+                  </div>
+                </div>
               </div>
             </div>
 

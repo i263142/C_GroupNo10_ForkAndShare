@@ -142,6 +142,11 @@
 /* --------------------------------------------------------------------------
    3. Category Pill Toggles & Show More
    -------------------------------------------------------------------------- */
+[hidden],
+.is-hidden {
+  display: none !important;
+}
+
 .category-pills {
   display: flex;
   flex-wrap: wrap;
@@ -149,9 +154,26 @@
 }
 
 .category-pills--extra {
-  margin-top: 0.65rem;
-  padding-top: 0.65rem;
-  border-top: 1px dashed rgba(135, 150, 109, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.tag-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tag-subgroup-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sage-green);
 }
 
 .pill-toggle {
