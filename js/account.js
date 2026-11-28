@@ -95,10 +95,10 @@
     location: "Islamabad, Pakistan",
     skillLevel: "Home Chef",
     memberSince: "22 Nov, 2026",
-    dietaryPreferences: ["Halal", "High-Protein"],
+    dietaryPreferences: [],
     newsletterOptIn: true,
     publicProfile: true,
-    submittedCount: 4
+    submittedCount: 0
   };
 
   var SAMPLE_SAVED_RECIPES = [
@@ -302,14 +302,9 @@
   function getSavedRecipes() {
     var raw = localStorage.getItem(STORAGE_KEYS.SAVED_RECIPES);
     if (raw === null) {
-      writeJSON(STORAGE_KEYS.SAVED_RECIPES, SAMPLE_SAVED_RECIPES);
-      writeJSON(
-        STORAGE_KEYS.SAVED_IDS,
-        SAMPLE_SAVED_RECIPES.map(function (r) {
-          return r.id;
-        })
-      );
-      return SAMPLE_SAVED_RECIPES.slice();
+      writeJSON(STORAGE_KEYS.SAVED_RECIPES, []);
+      writeJSON(STORAGE_KEYS.SAVED_IDS, []);
+      return [];
     }
     var parsed = readJSON(STORAGE_KEYS.SAVED_RECIPES, []);
     if (!Array.isArray(parsed)) return [];
@@ -709,7 +704,7 @@
         location: "Kitchen Explorer",
         skillLevel: "Home Cook",
         memberSince: formatCurrentDate(),
-        dietaryPreferences: ["Halal"],
+        dietaryPreferences: [],
         newsletterOptIn: true,
         publicProfile: true,
         submittedCount: 0
