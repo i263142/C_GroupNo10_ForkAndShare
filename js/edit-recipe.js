@@ -56,19 +56,52 @@
       // Ignore storage or JSON errors
     }
 
-    try {
-      var response = await window.fetch("login.html", {
-        method: "HEAD",
-        cache: "no-store"
-      });
-      if (response && response.ok) {
-        return { status: "guest", user: null };
+    return new Promise(function (resolve) {
+      if (typeof document === "undefined") {
+        resolve({ status: "standalone", user: null });
+        return;
       }
-    } catch (error) {
-      // 404, network error, or file:// fetch failure -> standalone mode
-    }
 
-    return { status: "standalone", user: null };
+      var settled = false;
+      var probe = document.createElement("script");
+      probe.src = "../js/account.js";
+      probe.async = true;
+
+      var timer = window.setTimeout(function () {
+        finish("standalone");
+      }, 1500);
+
+      function finish(status) {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        window.clearTimeout(timer);
+        if (probe.parentNode) {
+          probe.parentNode.removeChild(probe);
+        }
+        resolve({ status: status, user: null });
+      }
+
+      probe.onload = function () {
+        finish("guest");
+      };
+
+      probe.onerror = function () {
+        finish("standalone");
+      };
+
+      try {
+        var target = document.head || document.body || document.documentElement;
+        if (!target) {
+          finish("standalone");
+          return;
+        }
+        target.appendChild(probe);
+      } catch (error) {
+        finish("standalone");
+      }
+    });
   }
 
   function applyGuestFormState() {
