@@ -37,7 +37,7 @@
         <ul id="primary-nav" class="nav-list" data-nav-menu>
           <li><a class="nav-link" href="../index.html">Home</a></li>
           <li><a class="nav-link" href="explore.html">Explore</a></li>
-          <li><a class="nav-link" href="categories.html">Categories</a></li>
+          <li><a class="nav-link" href="recipe-categories.html">Categories</a></li>
           <li><a class="nav-link" href="meal-planner.html">Meal Planner</a></li>
           <li><a class="nav-link is-active" href="share-recipe.html" aria-current="page">Share a Recipe</a></li>
           <li><a class="nav-link" href="community.html">Community</a></li>
@@ -327,15 +327,15 @@
 
               <div class="image-upload-controls">
                 <label for="recipe-image-input" class="btn btn-secondary file-upload-label">
-                  Choose Image
+                  <span>Choose Image</span>
+                  <input
+                    type="file"
+                    id="recipe-image-input"
+                    name="image"
+                    class="sr-only"
+                    accept="image/*"
+                  >
                 </label>
-                <input
-                  type="file"
-                  id="recipe-image-input"
-                  name="image"
-                  class="sr-only"
-                  accept="image/*"
-                >
                 <p id="image-status-text" class="image-status-text">
                   No file chosen &mdash; default placeholder image will be used.
                 </p>

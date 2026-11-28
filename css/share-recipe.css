@@ -6,6 +6,18 @@
 /* --------------------------------------------------------------------------
    1. Top Bar & Page Layout
    -------------------------------------------------------------------------- */
+.edit-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.edit-not-found-copy {
+  margin: 0;
+  color: var(--dark-brown);
+}
+
 .share-topbar {
   display: flex;
   flex-direction: column;
@@ -111,6 +123,28 @@
   border-color: var(--forest-green);
   outline: none;
   box-shadow: 0 0 0 3px rgba(53, 76, 55, 0.16);
+}
+
+.text-input:disabled,
+.select-input:disabled,
+.step-textarea:disabled,
+.stepper-input:disabled {
+  background-color: #e8e4dc;
+  color: #7a7269;
+  border-color: #c9c2b8;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.pill-toggle:disabled,
+.more-tags-btn:disabled,
+.btn:disabled,
+.file-upload-label.is-disabled {
+  background-color: #e8e4dc;
+  color: #7a7269;
+  border-color: #c9c2b8;
+  cursor: not-allowed;
+  opacity: 0.85;
 }
 
 .is-invalid,
@@ -450,6 +484,14 @@
   cursor: pointer;
 }
 
+.file-upload-label:focus-within {
+  outline: 3px solid var(--forest-green);
+  outline-offset: 2px;
+  background-color: var(--sage-green);
+  border-color: var(--sage-green);
+  color: var(--cream);
+}
+
 .image-status-text {
   margin: 0;
   font-size: 0.88rem;
@@ -461,6 +503,18 @@
   font-size: 0.84rem;
 }
 
+.btn-danger-outline {
+  background-color: transparent;
+  color: #9e2a2b;
+  border-color: #9e2a2b;
+}
+
+.btn-danger-outline:hover {
+  background-color: #fdf2f2;
+  color: #7f1d1d;
+  border-color: #7f1d1d;
+}
+
 /* --------------------------------------------------------------------------
    7. Form Actions
    -------------------------------------------------------------------------- */
@@ -470,6 +524,17 @@
   justify-content: flex-end;
   gap: 0.75rem;
   padding-top: 0.25rem;
+}
+
+.form-actions--edit {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* --------------------------------------------------------------------------

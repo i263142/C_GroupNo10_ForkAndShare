@@ -29,8 +29,13 @@
     },
     {
       label: "Categories",
-      file: "categories.html",
-      matchFiles: ["categories.html", "categories"]
+      file: "recipe-categories.html",
+      matchFiles: [
+        "recipe-categories.html",
+        "recipe-categories",
+        "categories.html",
+        "categories"
+      ]
     },
     {
       label: "Meal Planner",
