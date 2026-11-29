@@ -22,11 +22,11 @@
     .sl-title {
       margin: 0 0 0.25rem;
       font-size: 1.9rem;
-      color: var(--forest-green, #1b4332);
+      color: var(--forest-green);
     }
     .sl-subtitle {
       margin: 0;
-      color: #4b5563;
+      color: var(--dark-brown);
       font-size: 0.98rem;
     }
     .sl-toolbar {
@@ -35,8 +35,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.85rem;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
+      background: var(--surface-card);
+      border: 1px solid var(--sage-green);
       border-radius: 16px;
       padding: 1rem 1.25rem;
       margin-bottom: 1.5rem;
@@ -48,17 +48,17 @@
       gap: 0.65rem;
     }
     .sl-select, .sl-input {
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid var(--sage-green);
       border-radius: 10px;
       padding: 0.55rem 0.85rem;
       font-size: 0.93rem;
-      background: #ffffff;
-      color: #111827;
+      background: var(--surface-input);
+      color: var(--dark-brown);
     }
     .sl-btn {
-      border: 1.5px solid #2d6a4f;
-      background: #2d6a4f;
-      color: #ffffff;
+      border: 1.5px solid var(--forest-green);
+      background: var(--forest-green);
+      color: var(--cream);
       padding: 0.55rem 1.05rem;
       border-radius: 10px;
       font-weight: 600;
@@ -67,31 +67,32 @@
       transition: all 0.18s ease;
     }
     .sl-btn:hover {
-      background: #1b4332;
-      border-color: #1b4332;
+      background: var(--dark-brown);
+      border-color: var(--dark-brown);
     }
     .sl-btn-outline {
-      background: #ffffff;
-      color: #1b4332;
+      background: var(--surface-input);
+      color: var(--forest-green);
     }
     .sl-btn-outline:hover {
-      background: #ecfdf5;
+      background: var(--warm-peach);
+      color: var(--dark-brown);
     }
     .sl-btn-danger {
-      border-color: #dc2626;
-      background: #ffffff;
-      color: #dc2626;
+      border-color: var(--status-error);
+      background: var(--surface-input);
+      color: var(--status-error);
     }
     .sl-btn-danger:hover {
-      background: #fef2f2;
+      background: var(--status-error-bg);
     }
     .sl-section-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+      background: var(--surface-card);
+      border: 1px solid var(--sage-green);
       border-radius: 18px;
       padding: 1.35rem;
       margin-bottom: 1.65rem;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 3px 12px var(--border-subtle);
     }
     .sl-section-head {
       display: flex;
@@ -101,17 +102,17 @@
       gap: 0.75rem;
       margin-bottom: 1rem;
       padding-bottom: 0.65rem;
-      border-bottom: 1px solid #f3f4f6;
+      border-bottom: 1px solid var(--warm-peach);
     }
     .sl-section-title {
       margin: 0;
       font-size: 1.25rem;
-      color: #1b4332;
+      color: var(--forest-green);
     }
     .sl-section-hint {
       margin: 0.2rem 0 0;
       font-size: 0.88rem;
-      color: #6b7280;
+      color: var(--sage-green);
     }
     .sl-cat-tabs {
       display: flex;
@@ -120,9 +121,9 @@
       margin-bottom: 1.15rem;
     }
     .sl-tab-btn {
-      border: 1.5px solid #d1d5db;
-      background: #f9fafb;
-      color: #374151;
+      border: 1.5px solid var(--sage-green);
+      background: var(--cream);
+      color: var(--forest-green);
       padding: 0.45rem 0.95rem;
       border-radius: 999px;
       font-weight: 600;
@@ -131,9 +132,9 @@
       transition: all 0.16s ease;
     }
     .sl-tab-btn.is-active {
-      border-color: #2d6a4f;
-      background: #2d6a4f;
-      color: #ffffff;
+      border-color: var(--forest-green);
+      background: var(--forest-green);
+      color: var(--cream);
     }
     .sl-catalog-grid {
       display: grid;
@@ -141,10 +142,10 @@
       gap: 0.95rem;
     }
     .sl-pick-card {
-      border: 1.5px solid #e5e7eb;
+      border: 1.5px solid var(--border-subtle);
       border-radius: 14px;
       overflow: hidden;
-      background: #fafafa;
+      background: var(--cream);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -152,18 +153,18 @@
     }
     .sl-pick-card:hover {
       transform: translateY(-2px);
-      border-color: #74c69d;
+      border-color: var(--sage-green);
     }
     .sl-pick-card.is-picked {
-      border-color: #2d6a4f;
-      background: #ecfdf5;
-      box-shadow: 0 0 0 2px rgba(45, 106, 79, 0.16);
+      border-color: var(--forest-green);
+      background: var(--surface-input);
+      box-shadow: 0 0 0 2px rgba(53, 76, 55, 0.16);
     }
     .sl-pick-img {
       width: 100%;
       height: 125px;
       object-fit: cover;
-      background: #e5e7eb;
+      background: var(--cream);
       display: block;
     }
     .sl-pick-body {
@@ -184,12 +185,12 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      color: #2d6a4f;
+      color: var(--forest-green);
     }
     .sl-pick-qty {
       font-size: 0.76rem;
-      color: #4b5563;
-      background: #e5e7eb;
+      color: var(--dark-brown);
+      background: var(--surface-card);
       padding: 0.12rem 0.48rem;
       border-radius: 999px;
     }
@@ -197,17 +198,17 @@
       margin: 0;
       font-size: 0.96rem;
       font-weight: 700;
-      color: #111827;
+      color: var(--dark-brown);
     }
     .sl-pick-status {
       margin-top: auto;
       padding-top: 0.35rem;
       font-size: 0.78rem;
       font-weight: 700;
-      color: #374151;
+      color: var(--sage-green);
     }
     .sl-pick-card.is-picked .sl-pick-status {
-      color: #1b4332;
+      color: var(--forest-green);
     }
     .sl-add-form {
       display: grid;
@@ -230,14 +231,14 @@
       align-items: center;
       gap: 0.75rem;
       padding: 0.65rem;
-      border: 1.5px solid #e5e7eb;
+      border: 1.5px solid var(--sage-green);
       border-radius: 14px;
-      background: #ffffff;
+      background: var(--surface-input);
       transition: all 0.16s ease;
     }
     .sl-bag-card.is-checked {
-      background: #f3f4f6;
-      border-color: #d1d5db;
+      background: var(--surface-disabled);
+      border-color: var(--border-disabled);
       opacity: 0.82;
     }
     .sl-bag-img {
@@ -246,7 +247,7 @@
       border-radius: 10px;
       object-fit: cover;
       flex-shrink: 0;
-      background: #e5e7eb;
+      background: var(--cream);
     }
     .sl-bag-info {
       flex: 1;
@@ -260,25 +261,25 @@
     .sl-checkbox {
       width: 18px;
       height: 18px;
-      accent-color: #2d6a4f;
+      accent-color: var(--forest-green);
       cursor: pointer;
       flex-shrink: 0;
     }
     .sl-bag-name {
       font-weight: 700;
       font-size: 0.95rem;
-      color: #111827;
+      color: var(--dark-brown);
       cursor: pointer;
       word-break: break-word;
     }
     .sl-bag-card.is-checked .sl-bag-name {
       text-decoration: line-through;
-      color: #6b7280;
+      color: var(--text-disabled);
     }
     .sl-bag-meta {
       margin: 0.25rem 0 0;
       font-size: 0.8rem;
-      color: #4b5563;
+      color: var(--sage-green);
     }
     .sl-qty-controls {
       display: flex;
@@ -290,21 +291,22 @@
       width: 24px;
       height: 24px;
       border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #f9fafb;
-      color: #111827;
+      border: 1px solid var(--sage-green);
+      background: var(--cream);
+      color: var(--forest-green);
       font-weight: 700;
       cursor: pointer;
       line-height: 1;
     }
     .sl-mini-btn:hover {
-      background: #d8f3dc;
-      border-color: #2d6a4f;
+      background: var(--warm-peach);
+      border-color: var(--dark-brown);
+      color: var(--dark-brown);
     }
     .sl-del-btn {
       border: none;
       background: transparent;
-      color: #9ca3af;
+      color: var(--text-disabled);
       font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
@@ -312,12 +314,12 @@
       border-radius: 8px;
     }
     .sl-del-btn:hover {
-      color: #dc2626;
-      background: #fee2e2;
+      color: var(--status-error);
+      background: var(--status-error-bg);
     }
     .sl-empty {
       margin: 0.5rem 0;
-      color: #6b7280;
+      color: var(--sage-green);
       font-style: italic;
     }
     .sl-toast {
@@ -326,11 +328,11 @@
       right: 1.25rem;
       padding: 0.85rem 1.15rem;
       border-radius: 12px;
-      background: #1b4332;
-      color: #ffffff;
+      background: var(--forest-green);
+      color: var(--cream);
       font-size: 0.9rem;
       font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 8px 20px var(--border-subtle);
       opacity: 0;
       pointer-events: none;
       transform: translateY(8px);
@@ -366,7 +368,7 @@
 
     <section class="sl-toolbar" aria-label="Meal Schedule Sync">
       <div class="sl-sync-controls">
-        <label for="weekImportSelect" style="font-weight:700;color:#14532d;">Import From 4-Week Schedule:</label>
+        <label for="weekImportSelect" style="font-weight:700;color:var(--forest-green);">Import From 4-Week Schedule:</label>
         <select id="weekImportSelect" class="sl-select">
           <option value="1">Week 1 Schedule</option>
           <option value="2">Week 2 Schedule</option>

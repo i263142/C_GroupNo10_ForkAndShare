@@ -65,7 +65,7 @@
   padding: 0.5rem 0.75rem;
   border: 2px solid var(--forest-green);
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--surface-input);
   color: var(--dark-brown);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -184,7 +184,7 @@
   border: 2px solid var(--forest-green);
   border-left: 6px solid var(--forest-green);
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--surface-card);
   color: var(--dark-brown);
   font-weight: 500;
 }
@@ -223,7 +223,7 @@
 
 .meal-slot--assigned {
   border-color: var(--forest-green);
-  background-color: #fbf6ee;
+  background-color: var(--surface-card);
 }
 
 .meal-slot-header {
@@ -283,7 +283,7 @@
   overflow: hidden;
   border-radius: var(--radius-md);
   border: 1.5px dashed var(--sage-green);
-  background-color: #ffffff;
+  background-color: var(--surface-card);
 }
 
 .meal-slot--assigned .meal-image-wrap {
@@ -452,7 +452,7 @@
   justify-content: space-between;
   gap: 1.25rem;
   border: 2px solid var(--forest-green);
-  background-color: #fbf6ee;
+  background-color: var(--surface-card);
 }
 
 .integration-title {
@@ -586,7 +586,7 @@
   padding: 0.52rem 0.7rem;
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--surface-input);
   color: var(--dark-brown);
   font-family: var(--font-body);
   font-size: 0.92rem;
@@ -600,9 +600,9 @@
   margin: 0 0 0.85rem;
   padding: 0.6rem 0.85rem;
   border-radius: var(--radius-sm);
-  border-left: 4px solid #9c2b2e;
-  background-color: #fdecea;
-  color: #6b1b1d;
+  border-left: 4px solid var(--status-error);
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -625,7 +625,7 @@
   padding: 1rem;
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-md);
-  background-color: #ffffff;
+  background-color: var(--surface-card);
 }
 
 .recipe-option-thumb-wrap {
@@ -694,7 +694,7 @@
   padding: 2rem 1rem;
   border: 1.5px dashed var(--sage-green);
   border-radius: var(--radius-md);
-  background-color: #ffffff;
+  background-color: var(--surface-card);
 }
 
 /* Custom Meal Form */

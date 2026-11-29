@@ -14,6 +14,16 @@
   --warm-peach: #DDAA79;
   --dark-brown: #493A30;
 
+  /* Semantic Surface, Disabled & Status Tokens */
+  --surface-card: #fbf6ee;
+  --surface-input: #fffdf9;
+  --surface-disabled: #e8e4dc;
+  --text-disabled: #7a7269;
+  --border-disabled: #c9c2b8;
+  --status-error: #9e2a2b;
+  --status-error-bg: #fdf2f2;
+  --status-error-border: #d9a0a0;
+
   /* Common Typography & Layout Tokens */
   --font-heading: Georgia, "Times New Roman", serif;
   --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -116,7 +126,7 @@ p {
 
 /* Reusable content surface card */
 .card {
-  background-color: var(--cream);
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
   padding: 1.5rem;

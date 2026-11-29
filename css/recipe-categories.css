@@ -44,7 +44,7 @@
   align-items: flex-end;    /* align labels + inputs along the bottom */
   gap: 1rem;
   padding: 1.25rem 1.5rem;
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
   margin-bottom: 2rem;
@@ -98,7 +98,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--dark-brown);
-  background-color: var(--cream);
+  background-color: var(--surface-input);
   transition: border-color var(--transition-fast);
   /* Remove the default browser 'x' button on search inputs */
   -webkit-appearance: none;
@@ -117,7 +117,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--dark-brown);
-  background-color: var(--cream);
+  background-color: var(--surface-input);
   cursor: pointer;
   /* Style the native dropdown arrow */
   appearance: none;
@@ -146,12 +146,13 @@
 
 /* Each individual category card */
 .category-card {
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
   overflow: hidden;             /* keeps the image inside the rounded corners */
   display: flex;
   flex-direction: column;
+  height: 100%;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -163,8 +164,9 @@
 
 /* Food image at the top of each card */
 .category-card__image-wrapper {
+  position: relative;
   width: 100%;
-  height: 190px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: var(--cream);  /* fallback colour while image loads */
 }
@@ -173,6 +175,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;              /* crop image to fill the box neatly */
+  object-position: center;
+  display: block;
   transition: transform 0.35s ease;
 }
 
@@ -204,6 +208,7 @@
 /* "Explore" button — uses the shared .btn style from style.css */
 .category-card__btn {
   align-self: stretch;    /* button stretches full width of the card body */
+  margin-top: auto;
 }
 
 
@@ -252,7 +257,7 @@
 .categories-seasonal-cta {
   text-align: center;
   padding: 2rem 1.5rem;
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
 }
@@ -311,11 +316,6 @@
     font-size: 1.9rem;
   }
 
-  /* Shorter image height on small screens */
-  .category-card__image-wrapper {
-    height: 140px;
-  }
-
   /* Tighter card body padding on mobile */
   .category-card__body {
     padding: 0.85rem 0.9rem 1.1rem;
@@ -331,9 +331,5 @@
 @media (max-width: 400px) {
   .categories-grid {
     gap: 0.75rem;
-  }
-
-  .category-card__image-wrapper {
-    height: 110px;
   }
 }
