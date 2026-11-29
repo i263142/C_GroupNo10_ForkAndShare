@@ -336,6 +336,7 @@
 .recipe-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: 0;
   overflow: hidden;
   transition:
@@ -352,6 +353,9 @@
 
 .recipe-card-banner {
   position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   border-bottom: 1px solid var(--sage-green);
 }
 
@@ -370,6 +374,14 @@
 .recipe-thumb-svg {
   width: 100%;
   height: auto;
+  display: block;
+}
+
+.recipe-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 

@@ -397,6 +397,7 @@ document.addEventListener("DOMContentLoaded", function () {
     image.style.width = "100%";
     image.style.height = "100%";
     image.style.objectFit = "cover";
+    image.style.objectPosition = "center";
     image.style.display = "block";
 
     return image;

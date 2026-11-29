@@ -1027,6 +1027,7 @@ a.stat-box:hover {
 .recipe-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   background-color: var(--surface-card);
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-md);
@@ -1042,7 +1043,8 @@ a.stat-box:hover {
 
 .recipe-thumb {
   position: relative;
-  height: 190px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   flex-shrink: 0;
   background-color: var(--cream);
   border-bottom: 1px solid var(--sage-green);
@@ -1432,10 +1434,6 @@ a.stat-box:hover {
 
   .profile-stats {
     grid-template-columns: 1fr;
-  }
-
-  .recipe-thumb {
-    height: 185px;
   }
 
   .recipe-modal-hero {
