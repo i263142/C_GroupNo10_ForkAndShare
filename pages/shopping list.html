@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping List · FORK &amp; SHARE</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .sl-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .sl-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .sl-title {
+      margin: 0 0 0.25rem;
+      font-size: 1.9rem;
+      color: var(--forest-green, #1b4332);
+    }
+    .sl-subtitle {
+      margin: 0;
+      color: #4b5563;
+      font-size: 0.98rem;
+    }
+    .sl-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .sl-sync-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .sl-select, .sl-input {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.93rem;
+      background: #ffffff;
+      color: #111827;
+    }
+    .sl-btn {
+      border: 1.5px solid #2d6a4f;
+      background: #2d6a4f;
+      color: #ffffff;
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sl-btn:hover {
+      background: #1b4332;
+      border-color: #1b4332;
+    }
+    .sl-btn-outline {
+      background: #ffffff;
+      color: #1b4332;
+    }
+    .sl-btn-outline:hover {
+      background: #ecfdf5;
+    }
+    .sl-btn-danger {
+      border-color: #dc2626;
+      background: #ffffff;
+      color: #dc2626;
+    }
+    .sl-btn-danger:hover {
+      background: #fef2f2;
+    }
+    .sl-section-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 1.35rem;
+      margin-bottom: 1.65rem;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+    .sl-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .sl-section-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #1b4332;
+    }
+    .sl-section-hint {
+      margin: 0.2rem 0 0;
+      font-size: 0.88rem;
+      color: #6b7280;
+    }
+    .sl-cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .sl-tab-btn {
+      border: 1.5px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .sl-tab-btn.is-active {
+      border-color: #2d6a4f;
+      background: #2d6a4f;
+      color: #ffffff;
+    }
+    .sl-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.95rem;
+    }
+    .sl-pick-card {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fafafa;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .sl-pick-card:hover {
+      transform: translateY(-2px);
+      border-color: #74c69d;
+    }
+    .sl-pick-card.is-picked {
+      border-color: #2d6a4f;
+      background: #ecfdf5;
+      box-shadow: 0 0 0 2px rgba(45, 106, 79, 0.16);
+    }
+    .sl-pick-img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      background: #e5e7eb;
+      display: block;
+    }
+    .sl-pick-body {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+    .sl-pick-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .sl-pick-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #2d6a4f;
+    }
+    .sl-pick-qty {
+      font-size: 0.76rem;
+      color: #4b5563;
+      background: #e5e7eb;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+    }
+    .sl-pick-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #111827;
+    }
+    .sl-pick-status {
+      margin-top: auto;
+      padding-top: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #374151;
+    }
+    .sl-pick-card.is-picked .sl-pick-status {
+      color: #1b4332;
+    }
+    .sl-add-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr auto;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .sl-add-form {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sl-selected-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.9rem;
+    }
+    .sl-bag-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      background: #ffffff;
+      transition: all 0.16s ease;
+    }
+    .sl-bag-card.is-checked {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+      opacity: 0.82;
+    }
+    .sl-bag-img {
+      width: 66px;
+      height: 66px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e5e7eb;
+    }
+    .sl-bag-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .sl-bag-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sl-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: #2d6a4f;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sl-bag-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #111827;
+      cursor: pointer;
+      word-break: break-word;
+    }
+    .sl-bag-card.is-checked .sl-bag-name {
+      text-decoration: line-through;
+      color: #6b7280;
+    }
+    .sl-bag-meta {
+      margin: 0.25rem 0 0;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+    .sl-qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.35rem;
+    }
+    .sl-mini-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f9fafb;
+      color: #111827;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .sl-mini-btn:hover {
+      background: #d8f3dc;
+      border-color: #2d6a4f;
+    }
+    .sl-del-btn {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      border-radius: 8px;
+    }
+    .sl-del-btn:hover {
+      color: #dc2626;
+      background: #fee2e2;
+    }
+    .sl-empty {
+      margin: 0.5rem 0;
+      color: #6b7280;
+      font-style: italic;
+    }
+    .sl-toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: 12px;
+      background: #1b4332;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+    .sl-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">FORK &amp; SHARE</a>
+      <nav class="main-nav">
+        <a href="meal-planner.html">Meal Planner</a>
+        <a href="weekly-schedule.html">Weekly Schedule</a>
+        <a class="active" href="shopping-list.html">Shopping List</a>
+        <a href="../index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sl-shell">
+    <div class="sl-hero">
+      <div>
+        <h1 class="sl-title">Visual Grocery &amp; Shopping List</h1>
+        <p class="sl-subtitle">Tap multiple items from our illustrated pantry catalog or sync directly from Weeks 1–4 — every selected item keeps its photo.</p>
+      </div>
+    </div>
+
+    <section class="sl-toolbar" aria-label="Meal Schedule Sync">
+      <div class="sl-sync-controls">
+        <label for="weekImportSelect" style="font-weight:700;color:#14532d;">Import From 4-Week Schedule:</label>
+        <select id="weekImportSelect" class="sl-select">
+          <option value="1">Week 1 Schedule</option>
+          <option value="2">Week 2 Schedule</option>
+          <option value="3">Week 3 Schedule</option>
+          <option value="4">Week 4 Schedule</option>
+        </select>
+        <button type="button" id="syncScheduleBtn" class="sl-btn">Sync Week Ingredients</button>
+      </div>
+      <div class="sl-sync-controls">
+        <button type="button" id="selectPopularBtn" class="sl-btn sl-btn-outline">Select 8 Essentials</button>
+      </div>
+    </section>
+
+    <section class="sl-section-card" aria-label="Visual Grocery Catalog">
+      <div class="sl-section-head">
+        <div>
+          <h2 class="sl-section-title">1. Browse &amp; Tap Multiple Grocery Options</h2>
+          <p class="sl-section-hint">Click any item card below to add or remove it from your active shopping basket.</p>
+        </div>
+      </div>
+
+      <div class="sl-cat-tabs" id="categoryTabs" role="tablist"></div>
+      <div class="sl-catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <section class="sl-section-card" aria-label="Custom Grocery Entry">
+      <div class="sl-section-head">
+        <div>
+          <h2 class="sl-section-title">2. Add Any Custom Grocery Item</h2>
+          <p class="sl-section-hint">Every custom item automatically receives a matching category photo.</p>
+        </div>
+      </div>
+      <form id="addItemForm" class="sl-add-form">
+        <input type="text" id="itemNameInput" class="sl-input" placeholder="e.g., Fresh Strawberries, Almond Butter, Paneer..." required />
+        <input type="text" id="itemQtyInput" class="sl-input" placeholder="Unit (e.g., 500g, 2 packs)" />
+        <select id="itemCatSelect" class="sl-select">
+          <option value="Produce">Produce</option>
+          <option value="Proteins &amp; Dairy">Proteins &amp; Dairy</option>
+          <option value="Grains &amp; Pantry">Grains &amp; Pantry</option>
+          <option value="Herbs &amp; Oils">Herbs &amp; Oils</option>
+        </select>
+        <button type="submit" class="sl-btn">+ Add With Photo</button>
+      </form>
+    </section>
+
+    <section class="sl-section-card" aria-label="Active Shopping Basket">
+      <div class="sl-section-head">
+        <div>
+          <h2 class="sl-section-title">3. Your Selected Shopping List (<span id="listStats">0 items</span>)</h2>
+          <p class="sl-section-hint">Check off items as you shop, adjust pack count, or remove items anytime.</p>
+        </div>
+        <div class="sl-sync-controls">
+          <button type="button" id="clearCheckedBtn" class="sl-btn sl-btn-outline">Clear Checked</button>
+          <button type="button" id="clearAllBtn" class="sl-btn sl-btn-danger">Clear Basket</button>
+        </div>
+      </div>
+
+      <div class="sl-selected-grid" id="selectedGrid"></div>
+    </section>
+
+    <div class="sl-toast" id="statusToast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    (function () {
+      var SHOPPING_KEY = "forkAndShare_visualShoppingList_v2";
+      var SCHEDULE_KEY = "forkAndShare_weeklyScheduleSelections_v1";
+
+      var CATEGORY_FALLBACK_IMG = {
+        "Produce": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80",
+        "Proteins & Dairy": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=400&q=80",
+        "Grains & Pantry": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80",
+        "Herbs & Oils": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80"
+      };
+
+      var CATALOG = [
+        // Produce (6 options)
+        { id: "cat-spinach", name: "Fresh Baby Spinach", unit: "250g bag", category: "Produce", img: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-avocado", name: "Ripe Hass Avocados", unit: "3 pcs", category: "Produce", img: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-berries", name: "Mixed Fresh Berries", unit: "2 punnets", category: "Produce", img: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-broccoli", name: "Crisp Broccoli Crowns", unit: "2 heads", category: "Produce", img: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-peppers", name: "Rainbow Bell Peppers", unit: "4 pcs", category: "Produce", img: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-tomatoes", name: "Vine Cherry Tomatoes", unit: "500g box", category: "Produce", img: "https://images.unsplash.com/photo-1546470427-227c7369a9b9?auto=format&fit=crop&w=400&q=80" },
+
+        // Proteins & Dairy (6 options)
+        { id: "cat-chicken", name: "Boneless Chicken Breast", unit: "600g pack", category: "Proteins & Dairy", img: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-salmon", name: "Fresh Atlantic Salmon", unit: "2 fillets", category: "Proteins & Dairy", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-eggs", name: "Free-Range Brown Eggs", unit: "1 dozen", category: "Proteins & Dairy", img: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-yogurt", name: "Creamy Greek Yogurt", unit: "500g tub", category: "Proteins & Dairy", img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-feta", name: "Mediterranean Feta Cheese", unit: "200g block", category: "Proteins & Dairy", img: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-tofu", name: "Organic Firm Tofu", unit: "400g pack", category: "Proteins & Dairy", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" },
+
+        // Grains & Pantry (6 options)
+        { id: "cat-oats", name: "Whole Rolled Oats", unit: "1 kg bag", category: "Grains & Pantry", img: "https://images.unsplash.com/photo-1517673402472-a5e62c8ef190?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-quinoa", name: "Tri-Color Organic Quinoa", unit: "500g pack", category: "Grains & Pantry", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-sourdough", name: "Artisan Sourdough Loaf", unit: "1 loaf", category: "Grains & Pantry", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-chickpeas", name: "Organic Chickpeas", unit: "2 cans", category: "Grains & Pantry", img: "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-rice", name: "Whole Grain Brown Rice", unit: "1 kg bag", category: "Grains & Pantry", img: "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-pasta", name: "Whole Wheat Penne Pasta", unit: "500g box", category: "Grains & Pantry", img: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=400&q=80" },
+
+        // Herbs & Oils (6 options)
+        { id: "cat-oliveoil", name: "Extra Virgin Olive Oil", unit: "500ml bottle", category: "Herbs & Oils", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-garlic", name: "Fresh Garlic & Ginger", unit: "250g pack", category: "Herbs & Oils", img: "https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-lemons", name: "Juicy Yellow Lemons", unit: "6 pcs", category: "Herbs & Oils", img: "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-chia", name: "Raw Black Chia Seeds", unit: "250g pouch", category: "Herbs & Oils", img: "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-honey", name: "Pure Wildflower Honey", unit: "350g jar", category: "Herbs & Oils", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=400&q=80" },
+        { id: "cat-basil", name: "Fresh Basil & Cilantro", unit: "2 bunches", category: "Herbs & Oils", img: "https://images.unsplash.com/photo-1618375569909-3c8616cf7733?auto=format&fit=crop&w=400&q=80" }
+      ];
+
+      var FILTER_TABS = ["All", "Produce", "Proteins & Dairy", "Grains & Pantry", "Herbs & Oils"];
+      var activeFilter = "All";
+
+      function fallbackSvg(label) {
+        var safe = String(label || "Item").slice(0, 14).replace(/[^a-zA-Z0-9 ]/g, "");
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" rx="18" fill="#d8f3dc"/><circle cx="100" cy="78" r="34" fill="#52b788"/><text x="100" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#1b4332">' + safe + '</text></svg>';
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      function loadBasket() {
+        try {
+          var raw = localStorage.getItem(SHOPPING_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        return [
+          { id: "cat-spinach", name: "Fresh Baby Spinach", unit: "250g bag", category: "Produce", img: CATALOG[0].img, count: 1, checked: false },
+          { id: "cat-avocado", name: "Ripe Hass Avocados", unit: "3 pcs", category: "Produce", img: CATALOG[1].img, count: 1, checked: false },
+          { id: "cat-chicken", name: "Boneless Chicken Breast", unit: "600g pack", category: "Proteins & Dairy", img: CATALOG[6].img, count: 1, checked: false },
+          { id: "cat-quinoa", name: "Tri-Color Organic Quinoa", unit: "500g pack", category: "Grains & Pantry", img: CATALOG[13].img, count: 1, checked: false }
+        ];
+      }
+
+      function saveBasket(list) {
+        try {
+          localStorage.setItem(SHOPPING_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      var basket = loadBasket();
+
+      function showToast(msg) {
+        var el = document.getElementById("statusToast");
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () {
+          el.classList.remove("is-visible");
+        }, 3000);
+      }
+
+      function isItemInBasket(idOrName) {
+        var needle = String(idOrName || "").toLowerCase();
+        for (var i = 0; i < basket.length; i++) {
+          if (basket[i].id.toLowerCase() === needle || basket[i].name.toLowerCase() === needle) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function addCatalogItem(catItem) {
+        for (var i = 0; i < basket.length; i++) {
+          if (basket[i].id === catItem.id || basket[i].name.toLowerCase() === catItem.name.toLowerCase()) {
+            basket[i].count = (basket[i].count || 1) + 1;
+            basket[i].checked = false;
+            saveBasket(basket);
+            return false;
+          }
+        }
+        basket.push({
+          id: catItem.id,
+          name: catItem.name,
+          unit: catItem.unit,
+          category: catItem.category,
+          img: catItem.img,
+          count: 1,
+          checked: false
+        });
+        saveBasket(basket);
+        return true;
+      }
+
+      function toggleCatalogItem(catItem) {
+        var idx = -1;
+        for (var i = 0; i < basket.length; i++) {
+          if (basket[i].id === catItem.id) {
+            idx = i;
+            break;
+          }
+        }
+        if (idx !== -1) {
+          basket.splice(idx, 1);
+          saveBasket(basket);
+          showToast("Removed " + catItem.name + " from list.");
+        } else {
+          addCatalogItem(catItem);
+          showToast("Added " + catItem.name + " with photo!");
+        }
+        renderAll();
+      }
+
+      function renderTabs() {
+        var tabsEl = document.getElementById("categoryTabs");
+        tabsEl.innerHTML = "";
+        for (var i = 0; i < FILTER_TABS.length; i++) {
+          (function (tabName) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sl-tab-btn" + (activeFilter === tabName ? " is-active" : "");
+            btn.textContent = tabName;
+            btn.addEventListener("click", function () {
+              activeFilter = tabName;
+              renderTabs();
+              renderCatalog();
+            });
+            tabsEl.appendChild(btn);
+          })(FILTER_TABS[i]);
+        }
+      }
+
+      function renderCatalog() {
+        var grid = document.getElementById("catalogGrid");
+        grid.innerHTML = "";
+
+        for (var i = 0; i < CATALOG.length; i++) {
+          (function (item) {
+            if (activeFilter !== "All" && item.category !== activeFilter) return;
+
+            var picked = isItemInBasket(item.id);
+            var card = document.createElement("article");
+            card.className = "sl-pick-card" + (picked ? " is-picked" : "");
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+
+            var img = document.createElement("img");
+            img.className = "sl-pick-img";
+            img.src = item.img;
+            img.alt = item.name;
+            img.loading = "lazy";
+            img.addEventListener("error", function () {
+              img.src = fallbackSvg(item.name);
+            });
+
+            var body = document.createElement("div");
+            body.className = "sl-pick-body";
+
+            var top = document.createElement("div");
+            top.className = "sl-pick-top";
+
+            var catSpan = document.createElement("span");
+            catSpan.className = "sl-pick-cat";
+            catSpan.textContent = item.category;
+
+            var qtySpan = document.createElement("span");
+            qtySpan.className = "sl-pick-qty";
+            qtySpan.textContent = item.unit;
+
+            top.appendChild(catSpan);
+            top.appendChild(qtySpan);
+
+            var nameEl = document.createElement("h3");
+            nameEl.className = "sl-pick-name";
+            nameEl.textContent = item.name;
+
+            var statusEl = document.createElement("div");
+            statusEl.className = "sl-pick-status";
+            statusEl.textContent = picked ? "✓ Selected in Basket (Tap to remove)" : "+ Tap to Select";
+
+            body.appendChild(top);
+            body.appendChild(nameEl);
+            body.appendChild(statusEl);
+
+            card.appendChild(img);
+            card.appendChild(body);
+
+            card.addEventListener("click", function () {
+              toggleCatalogItem(item);
+            });
+            card.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleCatalogItem(item);
+              }
+            });
+
+            grid.appendChild(card);
+          })(CATALOG[i]);
+        }
+      }
+
+      function renderSelected() {
+        var grid = document.getElementById("selectedGrid");
+        grid.innerHTML = "";
+
+        var checkedCount = 0;
+        for (var c = 0; c < basket.length; c++) {
+          if (basket[c].checked) checkedCount++;
+        }
+        document.getElementById("listStats").textContent =
+          basket.length + " selected · " + checkedCount + " checked off";
+
+        if (basket.length === 0) {
+          var empty = document.createElement("p");
+          empty.className = "sl-empty";
+          empty.textContent = "Your shopping basket is empty. Tap any illustrated item above or sync a week!";
+          grid.appendChild(empty);
+          return;
+        }
+
+        for (var i = 0; i < basket.length; i++) {
+          (function (entry) {
+            var card = document.createElement("div");
+            card.className = "sl-bag-card" + (entry.checked ? " is-checked" : "");
+
+            var img = document.createElement("img");
+            img.className = "sl-bag-img";
+            img.src = entry.img || CATEGORY_FALLBACK_IMG[entry.category] || fallbackSvg(entry.name);
+            img.alt = entry.name;
+            img.addEventListener("error", function () {
+              img.src = fallbackSvg(entry.name);
+            });
+
+            var info = document.createElement("div");
+            info.className = "sl-bag-info";
+
+            var row = document.createElement("div");
+            row.className = "sl-bag-row";
+
+            var cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.className = "sl-checkbox";
+            cb.checked = Boolean(entry.checked);
+            cb.addEventListener("change", function () {
+              entry.checked = cb.checked;
+              saveBasket(basket);
+              renderSelected();
+            });
+
+            var nameLabel = document.createElement("span");
+            nameLabel.className = "sl-bag-name";
+            nameLabel.textContent = entry.name;
+            nameLabel.addEventListener("click", function () {
+              entry.checked = !entry.checked;
+              saveBasket(basket);
+              renderSelected();
+            });
+
+            row.appendChild(cb);
+            row.appendChild(nameLabel);
+
+            var meta = document.createElement("p");
+            meta.className = "sl-bag-meta";
+            meta.textContent = entry.category + " · " + entry.unit + " (×" + (entry.count || 1) + ")";
+
+            var qtyRow = document.createElement("div");
+            qtyRow.className = "sl-qty-controls";
+
+            var minusBtn = document.createElement("button");
+            minusBtn.type = "button";
+            minusBtn.className = "sl-mini-btn";
+            minusBtn.textContent = "−";
+            minusBtn.addEventListener("click", function () {
+              if ((entry.count || 1) > 1) {
+                entry.count -= 1;
+              } else {
+                basket = basket.filter(function (x) { return x.id !== entry.id; });
+              }
+              saveBasket(basket);
+              renderAll();
+            });
+
+            var plusBtn = document.createElement("button");
+            plusBtn.type = "button";
+            plusBtn.className = "sl-mini-btn";
+            plusBtn.textContent = "+";
+            plusBtn.addEventListener("click", function () {
+              entry.count = (entry.count || 1) + 1;
+              saveBasket(basket);
+              renderSelected();
+            });
+
+            qtyRow.appendChild(minusBtn);
+            qtyRow.appendChild(plusBtn);
+
+            info.appendChild(row);
+            info.appendChild(meta);
+            info.appendChild(qtyRow);
+
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "sl-del-btn";
+            delBtn.setAttribute("aria-label", "Remove " + entry.name);
+            delBtn.textContent = "×";
+            delBtn.addEventListener("click", function () {
+              basket = basket.filter(function (x) { return x.id !== entry.id; });
+              saveBasket(basket);
+              renderAll();
+            });
+
+            card.appendChild(img);
+            card.appendChild(info);
+            card.appendChild(delBtn);
+            grid.appendChild(card);
+          })(basket[i]);
+        }
+      }
+
+      document.getElementById("addItemForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nameInput = document.getElementById("itemNameInput");
+        var qtyInput = document.getElementById("itemQtyInput");
+        var catSelect = document.getElementById("itemCatSelect");
+
+        var cleanName = nameInput.value.trim();
+        if (!cleanName) return;
+        var cleanUnit = qtyInput.value.trim() || "1 pack";
+        var cat = catSelect.value;
+
+        var matchedCatalog = null;
+        for (var i = 0; i < CATALOG.length; i++) {
+          if (CATALOG[i].name.toLowerCase().indexOf(cleanName.toLowerCase()) !== -1) {
+            matchedCatalog = CATALOG[i];
+            break;
+          }
+        }
+
+        var customObj = {
+          id: "custom-" + Date.now(),
+          name: cleanName,
+          unit: cleanUnit,
+          category: cat,
+          img: matchedCatalog ? matchedCatalog.img : (CATEGORY_FALLBACK_IMG[cat] || fallbackSvg(cleanName))
+        };
+
+        addCatalogItem(customObj);
+        nameInput.value = "";
+        qtyInput.value = "";
+        renderAll();
+        showToast("Added " + cleanName + " with photo to basket!");
+      });
+
+      document.getElementById("syncScheduleBtn").addEventListener("click", function () {
+        var weekNum = parseInt(document.getElementById("weekImportSelect").value, 10) || 1;
+        var weekMap = {
+          1: ["cat-oats", "cat-chia", "cat-berries", "cat-spinach", "cat-eggs", "cat-chicken", "cat-quinoa", "cat-salmon", "cat-lemons", "cat-oliveoil"],
+          2: ["cat-avocado", "cat-sourdough", "cat-yogurt", "cat-feta", "cat-chickpeas", "cat-tomatoes", "cat-broccoli", "cat-garlic", "cat-honey", "cat-rice"],
+          3: ["cat-tofu", "cat-peppers", "cat-pasta", "cat-basil", "cat-chicken", "cat-spinach", "cat-oliveoil", "cat-lemons", "cat-oats", "cat-eggs"],
+          4: ["cat-salmon", "cat-avocado", "cat-quinoa", "cat-berries", "cat-yogurt", "cat-chickpeas", "cat-sourdough", "cat-garlic", "cat-honey", "cat-tomatoes"]
+        };
+
+        var ids = weekMap[weekNum] || weekMap[1];
+        var added = 0;
+        for (var i = 0; i < ids.length; i++) {
+          for (var j = 0; j < CATALOG.length; j++) {
+            if (CATALOG[j].id === ids[i]) {
+              if (addCatalogItem(CATALOG[j])) added++;
+              break;
+            }
+          }
+        }
+        renderAll();
+        showToast("Synced Week " + weekNum + " schedule (" + added + " visual items added)!");
+      });
+
+      document.getElementById("selectPopularBtn").addEventListener("click", function () {
+        var picks = ["cat-spinach", "cat-avocado", "cat-berries", "cat-chicken", "cat-eggs", "cat-yogurt", "cat-quinoa", "cat-oliveoil"];
+        var added = 0;
+        for (var i = 0; i < picks.length; i++) {
+          for (var j = 0; j < CATALOG.length; j++) {
+            if (CATALOG[j].id === picks[i]) {
+              if (addCatalogItem(CATALOG[j])) added++;
+              break;
+            }
+          }
+        }
+        renderAll();
+        showToast("Added " + added + " visual kitchen essentials!");
+      });
+
+      document.getElementById("clearCheckedBtn").addEventListener("click", function () {
+        basket = basket.filter(function (x) { return !x.checked; });
+        saveBasket(basket);
+        renderAll();
+        showToast("Removed checked items.");
+      });
+
+      document.getElementById("clearAllBtn").addEventListener("click", function () {
+        basket = [];
+        saveBasket(basket);
+        renderAll();
+        showToast("Shopping basket cleared.");
+      });
+
+      function renderAll() {
+        renderTabs();
+        renderCatalog();
+        renderSelected();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
