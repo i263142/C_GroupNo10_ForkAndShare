@@ -232,6 +232,333 @@
     }
   ];
 
+  var SITE_RECIPE_CATALOG = [
+    {
+      id: "creamy-lemon-asparagus-pasta",
+      title: "Creamy Lemon Asparagus Pasta",
+      category: "Quick & Easy",
+      prepTime: "20 mins",
+      servings: 2,
+      difficulty: "Easy",
+      author: "Chef Elena Rossi",
+      dietary: ["Vegetarian"],
+      image: "../images/home/lemon-asparagus-pasta.jpg",
+      imageAlt: "Creamy Lemon Asparagus Pasta",
+      description: "Bright lemon zest, crisp-tender spring asparagus, and silky parmesan sauce tossed with linguine.",
+      ingredients: [
+        "200 g linguine pasta",
+        "1 bunch fresh asparagus, trimmed and cut into bite-sized pieces",
+        "1 large lemon (zest and juice)",
+        "2 cloves garlic, finely minced",
+        "50 g grated parmesan cheese",
+        "2 tbsp olive oil & 1/3 cup reserved pasta water"
+      ],
+      steps: [
+        "Boil linguine in salted water until al dente, adding asparagus during the last 3 minutes.",
+        "Warm olive oil in a skillet and gently saute garlic for 1 minute until fragrant.",
+        "Toss drained pasta and asparagus with garlic, lemon zest, lemon juice, parmesan, and pasta water.",
+        "Season with cracked black pepper and serve immediately."
+      ]
+    },
+    {
+      id: "spiced-chickpea-spinach-stew",
+      title: "Spiced Chickpea & Spinach Stew",
+      category: "Quick & Easy",
+      prepTime: "25 mins",
+      servings: 4,
+      difficulty: "Easy",
+      author: "Tariq Mansoor",
+      dietary: ["Vegan", "Vegetarian"],
+      image: "../images/home/chickpea-spinach-stew.jpg",
+      imageAlt: "Spiced Chickpea & Spinach Stew",
+      description: "Warm cumin, smoked paprika, ripe tomatoes, and wilted greens simmered into a cozy weeknight bowl.",
+      ingredients: [
+        "2 cans (400 g each) chickpeas, drained and rinsed",
+        "1 can crushed tomatoes",
+        "3 cups fresh baby spinach",
+        "1 tsp ground cumin & 1 tsp smoked paprika",
+        "1 yellow onion, diced, and 3 cloves garlic",
+        "2 tbsp olive oil & 1 cup vegetable broth"
+      ],
+      steps: [
+        "Saute onion and garlic in olive oil for 5 minutes until softened.",
+        "Stir in cumin and smoked paprika for 30 seconds, then add tomatoes, chickpeas, and broth.",
+        "Simmer gently for 12 minutes until rich and thickened.",
+        "Fold in spinach until wilted, adjust salt, and serve with warm flatbread."
+      ]
+    },
+    {
+      id: "rosemary-sea-salt-focaccia",
+      title: "Rosemary & Sea Salt Focaccia",
+      category: "Comfort Classics",
+      prepTime: "35 mins",
+      servings: 8,
+      difficulty: "Medium",
+      author: "Nadia Kowalski",
+      dietary: ["Vegetarian"],
+      image: "../images/home/rosemary-focaccia.jpg",
+      imageAlt: "Rosemary & Sea Salt Focaccia",
+      description: "Airy, olive-oil-rich focaccia topped with flaky sea salt and fresh garden rosemary sprigs.",
+      ingredients: [
+        "500 g bread flour",
+        "400 ml lukewarm water",
+        "7 g instant yeast & 10 g fine sea salt",
+        "4 tbsp extra-virgin olive oil",
+        "2 sprigs fresh rosemary",
+        "1 tsp flaky sea salt for topping"
+      ],
+      steps: [
+        "Whisk flour, yeast, salt, water, and 2 tbsp olive oil into a shaggy dough; rest until doubled.",
+        "Transfer to an oiled baking pan, stretch gently to corners, and proof 30 minutes.",
+        "Dimple the surface with oiled fingertips and scatter rosemary leaves and flaky salt.",
+        "Bake at 220 C (425 F) for 22-25 minutes until deeply golden and crisp."
+      ]
+    },
+    {
+      id: "roasted-carrot-ginger-soup",
+      title: "Roasted Carrot & Ginger Soup",
+      category: "Soups & Salads",
+      prepTime: "35 mins",
+      servings: 4,
+      difficulty: "Easy",
+      author: "Clara Bennett",
+      dietary: ["Vegan", "Vegetarian"],
+      image: "../images/home/carrot-ginger-soup.jpg",
+      imageAlt: "Roasted Carrot & Ginger Soup",
+      description: "Caramelized sweet carrots blended with fresh ginger root, coconut milk, and toasted pumpkin seeds.",
+      ingredients: [
+        "700 g carrots, peeled and sliced",
+        "1 tbsp fresh ginger, grated",
+        "1 medium onion, quartered",
+        "750 ml vegetable stock",
+        "150 ml coconut milk",
+        "2 tbsp toasted pumpkin seeds"
+      ],
+      steps: [
+        "Roast carrots and onion tossed in olive oil at 200 C for 25 minutes until caramelized.",
+        "Transfer to a pot with ginger and stock, then simmer for 8 minutes.",
+        "Blend until velvety smooth and swirl in coconut milk.",
+        "Ladle into warm bowls and top with toasted pumpkin seeds."
+      ]
+    },
+    {
+      id: "garlic-herb-roast-chicken",
+      title: "Garlic Herb & Preserved Lemon Roast Chicken",
+      category: "Comfort Classics",
+      prepTime: "45 mins",
+      servings: 4,
+      difficulty: "Medium",
+      author: "Chef Maya Lin",
+      dietary: ["Gluten-Free", "High-Protein"],
+      image: "../images/home/herb-roast-chicken-card.jpg",
+      imageAlt: "Garlic Herb & Preserved Lemon Roast Chicken",
+      description: "Crisp golden skin, tender rosemary-infused meat, and a bright pan jus ready for Sunday supper.",
+      ingredients: [
+        "4 bone-in chicken thighs and drumsticks",
+        "1 preserved lemon, finely chopped",
+        "4 cloves garlic, smashed",
+        "3 tbsp softened butter & 1 tbsp olive oil",
+        "Fresh thyme and rosemary sprigs",
+        "1/2 cup chicken stock for pan jus"
+      ],
+      steps: [
+        "Pat chicken dry and rub thoroughly with garlic, herbs, preserved lemon, butter, and salt.",
+        "Sear skin-side down in an oven-safe skillet until golden.",
+        "Transfer skillet to a 200 C oven and roast for 30 minutes until cooked through.",
+        "Rest chicken while simmering pan drippings with stock to make a bright jus."
+      ]
+    },
+    {
+      id: "spiced-peach-oat-crisp",
+      title: "Warm Spiced Peach & Oat Crisp",
+      category: "Baked Goods",
+      prepTime: "40 mins",
+      servings: 6,
+      difficulty: "Easy",
+      author: "Hannah Brooks",
+      dietary: ["Vegetarian"],
+      image: "../images/home/peach-oat-crisp.jpg",
+      imageAlt: "Warm Spiced Peach & Oat Crisp",
+      description: "Juicy cinnamon-kissed peaches baked beneath a golden brown-butter oat and pecan crumble.",
+      ingredients: [
+        "6 ripe peaches, sliced",
+        "1 cup rolled oats & 1/2 cup all-purpose flour",
+        "1/3 cup brown sugar & 1 tsp cinnamon",
+        "75 g melted butter",
+        "1/3 cup chopped pecans",
+        "1 tsp lemon juice & pinch of salt"
+      ],
+      steps: [
+        "Toss sliced peaches with lemon juice, 1 tbsp brown sugar, and half the cinnamon in a baking dish.",
+        "Stir oats, flour, remaining sugar, cinnamon, pecans, and melted butter into coarse crumbs.",
+        "Scatter crumble evenly over the peaches.",
+        "Bake at 190 C (375 F) for 35 minutes until bubbling and golden."
+      ]
+    },
+    {
+      id: "buttermilk-berry-oat-pancakes",
+      title: "Buttermilk Berry & Oat Pancakes",
+      category: "Breakfast & Brunch",
+      prepTime: "20 mins",
+      servings: 4,
+      difficulty: "Easy",
+      author: "Samir Patel",
+      dietary: ["Vegetarian"],
+      image: "../images/explore/berry-oat-pancakes.jpg",
+      imageAlt: "Buttermilk Berry & Oat Pancakes",
+      description: "Fluffy whole-grain oat and buttermilk pancakes studded with blueberries and warm maple drizzle.",
+      ingredients: [
+        "1 cup rolled oats, finely pulsed",
+        "1 cup all-purpose flour & 1 tsp baking powder",
+        "1 1/4 cups buttermilk",
+        "2 large eggs & 2 tbsp melted butter",
+        "1 cup fresh blueberries",
+        "Maple syrup for serving"
+      ],
+      steps: [
+        "Whisk pulsed oats, flour, baking powder, and a pinch of salt in a bowl.",
+        "Beat buttermilk, eggs, and melted butter together, then fold gently into dry ingredients.",
+        "Pour batter onto a lightly greased skillet and dot with blueberries.",
+        "Cook 2 minutes per side until puffed and golden; serve warm."
+      ]
+    },
+    {
+      id: "herb-baked-eggs-skillet",
+      title: "Herb & Tomato Baked Eggs Skillet",
+      category: "Breakfast & Brunch",
+      prepTime: "18 mins",
+      servings: 2,
+      difficulty: "Easy",
+      author: "Lucia Fernandez",
+      dietary: ["Vegetarian"],
+      image: "../images/explore/herb-baked-eggs.jpg",
+      imageAlt: "Herb & Tomato Baked Eggs Skillet",
+      description: "Rich spiced tomato sauce simmered in one pan with gently set eggs, parsley, and crusty toast.",
+      ingredients: [
+        "4 large eggs",
+        "1 can diced tomatoes",
+        "1 red bell pepper, thinly sliced",
+        "2 cloves garlic & 1/2 tsp smoked paprika",
+        "2 tbsp chopped fresh parsley",
+        "2 tbsp olive oil"
+      ],
+      steps: [
+        "Cook bell pepper and garlic in olive oil until tender.",
+        "Stir in paprika and diced tomatoes; simmer 6 minutes until thickened.",
+        "Make four small wells and crack an egg into each; cover and cook 4-5 minutes.",
+        "Scatter with parsley and serve straight from the skillet."
+      ]
+    },
+    {
+      id: "rustic-sourdough-ricotta-loaf",
+      title: "Crusty Sourdough & Whipped Ricotta Loaf",
+      category: "Breakfast & Brunch",
+      prepTime: "45 mins",
+      servings: 8,
+      difficulty: "Medium",
+      author: "Jonas Meyer",
+      dietary: ["Vegetarian"],
+      image: "../images/explore/sourdough-ricotta.jpg",
+      imageAlt: "Crusty Sourdough & Whipped Ricotta Loaf",
+      description: "Tangy blistered sourdough boule paired with lemon-herb whipped ricotta and flaky sea salt.",
+      ingredients: [
+        "1 rustic sourdough country loaf",
+        "1 cup whole-milk ricotta",
+        "1 tbsp extra-virgin olive oil",
+        "1 tsp lemon zest",
+        "Fresh thyme leaves",
+        "Flaky sea salt & cracked pepper"
+      ],
+      steps: [
+        "Warm or bake the sourdough loaf until crisp on the outside and tender within.",
+        "Whip ricotta with olive oil, lemon zest, and salt until smooth and airy.",
+        "Slice thick pieces of toasted sourdough.",
+        "Spread generously with whipped ricotta and garnish with thyme and pepper."
+      ]
+    },
+    {
+      id: "crispy-sage-butter-gnocchi",
+      title: "Crispy Sage & Brown Butter Gnocchi",
+      category: "Quick & Easy",
+      prepTime: "15 mins",
+      servings: 2,
+      difficulty: "Easy",
+      author: "Marco Bellini",
+      dietary: ["Vegetarian"],
+      image: "../images/explore/sage-butter-gnocchi.jpg",
+      imageAlt: "Crispy Sage & Brown Butter Gnocchi",
+      description: "Pan-seared pillowy potato gnocchi toasted in nutty brown butter with crispy sage and parmesan.",
+      ingredients: [
+        "400 g shelf-stable or fresh potato gnocchi",
+        "4 tbsp unsalted butter",
+        "10 fresh sage leaves",
+        "1 clove garlic, lightly crushed",
+        "1/3 cup grated parmesan",
+        "1 tsp fresh lemon juice"
+      ],
+      steps: [
+        "Pan-sear gnocchi in 1 tbsp butter over medium-high heat until golden on one side.",
+        "Add remaining butter, garlic, and sage leaves; swirl until butter turns nutty brown.",
+        "Remove from heat and stir in lemon juice and parmesan.",
+        "Serve immediately with extra cracked pepper."
+      ]
+    },
+    {
+      id: "lemon-herb-quinoa-chickpea-salad",
+      title: "Lemon Herb Quinoa & Chickpea Salad",
+      category: "Soups & Salads",
+      prepTime: "15 mins",
+      servings: 3,
+      difficulty: "Easy",
+      author: "Amira Haddad",
+      dietary: ["Vegan", "Vegetarian"],
+      image: "../images/explore/quinoa-chickpea-salad.jpg",
+      imageAlt: "Lemon Herb Quinoa & Chickpea Salad",
+      description: "Refreshing meal-prep bowl of fluffy quinoa, chickpeas, cucumber, and bright lemon-oregano dressing.",
+      ingredients: [
+        "2 cups cooked quinoa, cooled",
+        "1 can chickpeas, drained and rinsed",
+        "1 crisp cucumber, diced",
+        "1/2 cup cherry tomatoes, halved",
+        "3 tbsp olive oil & juice of 1 lemon",
+        "1/4 cup fresh parsley & mint, chopped"
+      ],
+      steps: [
+        "Combine cooled quinoa, chickpeas, cucumber, tomatoes, and herbs in a large bowl.",
+        "Whisk olive oil, lemon juice, dried oregano, salt, and pepper.",
+        "Toss dressing evenly through the salad.",
+        "Serve chilled or pack for easy weekday lunches."
+      ]
+    },
+    {
+      id: "brown-butter-cardamom-pear-tart",
+      title: "Brown Butter Cardamom Pear Tart",
+      category: "Baked Goods",
+      prepTime: "45 mins",
+      servings: 8,
+      difficulty: "Medium",
+      author: "Claire Dubois",
+      dietary: ["Vegetarian"],
+      image: "../images/explore/pear-cardamom-tart.jpg",
+      imageAlt: "Brown Butter Cardamom Pear Tart",
+      description: "Tender almond-frangipane tart layered with poached pears, fragrant cardamom, and crisp pastry crust.",
+      ingredients: [
+        "1 chilled shortcrust tart shell",
+        "2 ripe Bartlett pears, thinly sliced",
+        "100 g browned butter, cooled",
+        "100 g almond flour & 80 g sugar",
+        "2 eggs & 1/2 tsp ground cardamom",
+        "1 tbsp sliced almonds for topping"
+      ],
+      steps: [
+        "Whisk brown butter, sugar, eggs, almond flour, and cardamom into a smooth filling.",
+        "Spread filling into the tart shell and fan sliced pears on top.",
+        "Scatter sliced almonds over the edges.",
+        "Bake at 180 C (350 F) for 35-40 minutes until golden and set."
+      ]
+    }
+  ];
+
   /* ------------------------------------------------------------------------
      Storage Helpers
      ------------------------------------------------------------------------ */
@@ -276,6 +603,8 @@
   function setCurrentUser(user) {
     if (!user) {
       localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+      localStorage.removeItem(STORAGE_KEYS.SAVED_IDS);
+      localStorage.removeItem(STORAGE_KEYS.SAVED_RECIPES);
       return;
     }
     writeJSON(STORAGE_KEYS.CURRENT_USER, user);
@@ -338,46 +667,109 @@
     };
   }
 
+  function formatTitleFromId(recipeId) {
+    return String(recipeId || "Saved Recipe")
+      .replace(/^rec_/, "")
+      .split(/[-_]+/)
+      .filter(Boolean)
+      .map(function (word) {
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      })
+      .join(" ");
+  }
+
+  function findCatalogRecipeById(recipeId) {
+    return (
+      SAMPLE_SAVED_RECIPES.find(function (r) {
+        return r.id === recipeId;
+      }) ||
+      SITE_RECIPE_CATALOG.find(function (r) {
+        return r.id === recipeId;
+      }) ||
+      null
+    );
+  }
+
+  function getSavedRecipeIds() {
+    var rawIds = localStorage.getItem(STORAGE_KEYS.SAVED_IDS);
+    if (rawIds !== null) {
+      var parsedIds = readJSON(STORAGE_KEYS.SAVED_IDS, []);
+      if (!Array.isArray(parsedIds)) return [];
+      return parsedIds.filter(function (id, index) {
+        return typeof id === "string" && id && parsedIds.indexOf(id) === index;
+      });
+    }
+
+    var legacyObjects = readJSON(STORAGE_KEYS.SAVED_RECIPES, []);
+    if (!Array.isArray(legacyObjects)) return [];
+    var derivedIds = [];
+    legacyObjects.forEach(function (item) {
+      var id = typeof item === "string" ? item : item && typeof item.id === "string" ? item.id : "";
+      if (id && derivedIds.indexOf(id) === -1) {
+        derivedIds.push(id);
+      }
+    });
+    return derivedIds;
+  }
+
   function getSavedRecipes() {
-    var raw = localStorage.getItem(STORAGE_KEYS.SAVED_RECIPES);
-    if (raw === null) {
-      writeJSON(STORAGE_KEYS.SAVED_RECIPES, []);
-      writeJSON(STORAGE_KEYS.SAVED_IDS, []);
+    if (!getCurrentUser() && localStorage.getItem(STORAGE_KEYS.SAVED_IDS) === null && localStorage.getItem(STORAGE_KEYS.SAVED_RECIPES) === null) {
       return [];
     }
-    var parsed = readJSON(STORAGE_KEYS.SAVED_RECIPES, []);
-    if (!Array.isArray(parsed)) return [];
 
-    var updated = false;
-    var cleanList = parsed.filter(function (recipe) {
-      if (!recipe || typeof recipe !== "object") {
-        updated = true;
-        return false;
-      }
-      return true;
-    });
-    var hydrated = cleanList.map(function (recipe) {
-      var imgInfo = resolveRecipeImage(recipe);
-      if (recipe.image === imgInfo.src && recipe.imageAlt === imgInfo.alt) {
-        return recipe;
-      }
-      updated = true;
-      return Object.assign({}, recipe, {
+    var savedIds = getSavedRecipeIds();
+    if (savedIds.length === 0) {
+      return [];
+    }
+
+    var parsedObjects = readJSON(STORAGE_KEYS.SAVED_RECIPES, []);
+    var objectMap = {};
+    if (Array.isArray(parsedObjects)) {
+      parsedObjects.forEach(function (recipe) {
+        if (recipe && typeof recipe === "object" && typeof recipe.id === "string" && recipe.id) {
+          objectMap[recipe.id] = recipe;
+        }
+      });
+    }
+
+    return savedIds.map(function (id) {
+      var base =
+        objectMap[id] ||
+        findCatalogRecipeById(id) || {
+          id: id,
+          title: formatTitleFromId(id),
+          category: "Saved Recipe",
+          prepTime: "30 mins",
+          servings: 2,
+          difficulty: "Easy",
+          author: "Fork & Share",
+          dietary: [],
+          description: "Saved from Fork & Share recipes.",
+          ingredients: [],
+          steps: [],
+          savedAt: new Date().toISOString()
+        };
+      var imgInfo = resolveRecipeImage(base);
+      return Object.assign({}, base, {
         image: imgInfo.src,
         imageAlt: imgInfo.alt
       });
     });
-    if (updated) {
-      writeJSON(STORAGE_KEYS.SAVED_RECIPES, hydrated);
-    }
-    return hydrated;
   }
 
   function setSavedRecipes(recipes) {
-    writeJSON(STORAGE_KEYS.SAVED_RECIPES, recipes);
+    var seen = {};
+    var uniqueRecipes = (Array.isArray(recipes) ? recipes : []).filter(function (r) {
+      if (!r || typeof r.id !== "string" || !r.id || seen[r.id]) {
+        return false;
+      }
+      seen[r.id] = true;
+      return true;
+    });
+    writeJSON(STORAGE_KEYS.SAVED_RECIPES, uniqueRecipes);
     writeJSON(
       STORAGE_KEYS.SAVED_IDS,
-      recipes.map(function (r) {
+      uniqueRecipes.map(function (r) {
         return r.id;
       })
     );
@@ -1041,9 +1433,12 @@
     }
 
     function renderProfile(user) {
-      var savedCount = getSavedRecipes().length;
+      var savedCount = user ? getSavedRecipes().length : 0;
       if (sidebarSavedBadge) {
         sidebarSavedBadge.textContent = String(savedCount);
+      }
+      if (statSaved) {
+        statSaved.textContent = String(savedCount);
       }
 
       if (!user) {
@@ -1245,6 +1640,9 @@
     });
 
     renderProfile(getCurrentUser());
+    window.addEventListener("pageshow", function () {
+      renderProfile(getCurrentUser());
+    });
   }
 
   /* ------------------------------------------------------------------------

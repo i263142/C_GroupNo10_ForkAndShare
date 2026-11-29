@@ -5,7 +5,7 @@
  */
 
 document.addEventListener("DOMContentLoaded", function () {
-  var STORAGE_KEY = "forkAndShare_savedRecipes";
+  var STORAGE_KEY = "forkAndShare_savedRecipeIds";
 
   var CATEGORY_LABELS = {
     all: "All Recipes",
@@ -1044,7 +1044,12 @@ elements.modalBanner.appendChild(
     try {
       var raw = window.localStorage.getItem(storageKey);
       var parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) {
+        return [];
+      }
+      return parsed.filter(function (id, index) {
+        return typeof id === "string" && id && parsed.indexOf(id) === index;
+      });
     } catch (error) {
       return [];
     }
