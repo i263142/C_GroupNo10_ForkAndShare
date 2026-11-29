@@ -1046,22 +1046,113 @@ a.stat-box:hover {
 
 .recipe-thumb {
   position: relative;
-  height: 175px;
+  height: 190px;
+  flex-shrink: 0;
   background-color: var(--cream);
   border-bottom: 1px solid var(--sage-green);
+  border-radius: calc(var(--radius-md) - 2px) calc(var(--radius-md) - 2px) 0 0;
   overflow: hidden;
+}
+
+.recipe-thumb-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .recipe-thumb-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  border-radius: calc(var(--radius-md) - 2px) calc(var(--radius-md) - 2px) 0 0;
   display: block;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease;
 }
 
-.recipe-card:hover .recipe-thumb-img {
-  transform: scale(1.03);
+.recipe-card:hover .recipe-thumb-img,
+.recipe-thumb-btn:hover .recipe-thumb-img,
+.recipe-thumb-btn:focus-visible .recipe-thumb-img {
+  transform: scale(1.05);
+}
+
+.recipe-prep-pill {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  background-color: rgba(73, 58, 48, 0.86);
+  color: var(--cream);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.recommended-section {
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 1.15rem;
+}
+
+.recommended-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--warm-peach);
+}
+
+.recommended-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--forest-green);
+  background-color: var(--surface-peach-soft);
+  border: 1px solid var(--warm-peach);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.4rem;
+}
+
+.recommended-header h2 {
+  margin-bottom: 0.2rem;
+  font-size: 1.35rem;
+}
+
+.recommended-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(73, 58, 48, 0.85);
+}
+
+.recommended-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.btn-saved-done {
+  background-color: var(--surface-soft);
+  color: var(--forest-green);
+  border-color: var(--sage-green);
+  cursor: default;
+}
+
+.btn-saved-done:hover {
+  background-color: var(--surface-soft);
+  color: var(--forest-green);
+  border-color: var(--sage-green);
 }
 
 .recipe-modal-hero {
@@ -1289,6 +1380,12 @@ a.stat-box:hover {
   font-size: 0.82rem;
 }
 
+.toast-banner :focus-visible,
+.auth-showcase :focus-visible {
+  outline: 3px solid var(--warm-peach);
+  outline-offset: 2px;
+}
+
 /* --------------------------------------------------------------------------
    7. Responsive Adjustments
    -------------------------------------------------------------------------- */
@@ -1327,7 +1424,8 @@ a.stat-box:hover {
   .auth-card,
   .auth-showcase,
   .profile-summary-card,
-  .profile-tabs-card {
+  .profile-tabs-card,
+  .recommended-section {
     padding: 1.2rem;
   }
 
@@ -1338,6 +1436,14 @@ a.stat-box:hover {
 
   .profile-stats {
     grid-template-columns: 1fr;
+  }
+
+  .recipe-thumb {
+    height: 185px;
+  }
+
+  .recipe-modal-hero {
+    height: 190px;
   }
 
   .recipe-actions {

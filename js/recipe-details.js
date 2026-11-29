@@ -1,5 +1,5 @@
-/**
- * FORK & SHARE — Recipe Details Page Script
+﻿/**
+ * FORK & SHARE â€” Recipe Details Page Script
  * Displays recipe details, food images, and saved-recipe bookmarks.
  */
 
@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "creamy-lemon-asparagus-pasta",
       title: "Creamy Lemon Asparagus Pasta",
-      categoryLabel: "Quick · Vegetarian",
+      categoryLabel: "Quick Â· Vegetarian",
       prepTimeMinutes: 8,
       cookTimeMinutes: 12,
       timeMinutes: 20,
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "spiced-chickpea-spinach-stew",
       title: "Spiced Chickpea & Spinach Stew",
-      categoryLabel: "Plant-Based · One-Pot",
+      categoryLabel: "Plant-Based Â· One-Pot",
       prepTimeMinutes: 10,
       cookTimeMinutes: 15,
       timeMinutes: 25,
@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "rosemary-sea-salt-focaccia",
       title: "Rosemary & Sea Salt Focaccia",
-      categoryLabel: "Comfort · Artisan Bread",
+      categoryLabel: "Comfort Â· Artisan Bread",
       prepTimeMinutes: 10,
       cookTimeMinutes: 25,
       timeMinutes: 35,
@@ -91,13 +91,13 @@ document.addEventListener("DOMContentLoaded", function () {
         "Whisk flour, yeast, salt, water, and 2 tbsp olive oil into a shaggy dough; rest until doubled.",
         "Transfer to an oiled baking pan, stretch gently to corners, and proof 30 minutes.",
         "Dimple the surface with oiled fingertips and scatter rosemary leaves and flaky salt.",
-        "Bake at 220°C (425°F) for 22–25 minutes until deeply golden and crisp."
+        "Bake at 220Â°C (425Â°F) for 22â€“25 minutes until deeply golden and crisp."
       ]
     },
     {
       id: "roasted-carrot-ginger-soup",
       title: "Roasted Carrot & Ginger Soup",
-      categoryLabel: "Soups · Vegetarian",
+      categoryLabel: "Soups Â· Vegetarian",
       prepTimeMinutes: 10,
       cookTimeMinutes: 25,
       timeMinutes: 35,
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "2 tbsp toasted pumpkin seeds"
       ],
       steps: [
-        "Roast carrots and onion tossed in olive oil at 200°C for 25 minutes until caramelized.",
+        "Roast carrots and onion tossed in olive oil at 200Â°C for 25 minutes until caramelized.",
         "Transfer to a pot with ginger and stock, then simmer for 8 minutes.",
         "Blend until velvety smooth and swirl in coconut milk.",
         "Ladle into warm bowls and top with toasted pumpkin seeds."
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "garlic-herb-roast-chicken",
       title: "Garlic Herb & Preserved Lemon Roast Chicken",
-      categoryLabel: "Sunday Supper · Comfort",
+      categoryLabel: "Sunday Supper Â· Comfort",
       prepTimeMinutes: 15,
       cookTimeMinutes: 30,
       timeMinutes: 45,
@@ -148,14 +148,14 @@ document.addEventListener("DOMContentLoaded", function () {
       steps: [
         "Pat chicken dry and rub thoroughly with garlic, herbs, preserved lemon, butter, and salt.",
         "Sear skin-side down in an oven-safe skillet until golden.",
-        "Transfer skillet to a 200°C oven and roast for 30 minutes until cooked through.",
+        "Transfer skillet to a 200Â°C oven and roast for 30 minutes until cooked through.",
         "Rest chicken while simmering pan drippings with stock to make a bright jus."
       ]
     },
     {
       id: "spiced-peach-oat-crisp",
       title: "Warm Spiced Peach & Oat Crisp",
-      categoryLabel: "Baked Goods · Dessert",
+      categoryLabel: "Baked Goods Â· Dessert",
       prepTimeMinutes: 10,
       cookTimeMinutes: 35,
       timeMinutes: 40,
@@ -178,13 +178,13 @@ document.addEventListener("DOMContentLoaded", function () {
         "Toss sliced peaches with lemon juice, 1 tbsp brown sugar, and half the cinnamon in a baking dish.",
         "Stir oats, flour, remaining sugar, cinnamon, pecans, and melted butter into coarse crumbs.",
         "Scatter crumble evenly over the peaches.",
-        "Bake at 190°C (375°F) for 35 minutes until bubbling and golden."
+        "Bake at 190Â°C (375Â°F) for 35 minutes until bubbling and golden."
       ]
     },
     {
       id: "buttermilk-berry-oat-pancakes",
       title: "Buttermilk Berry & Oat Pancakes",
-      categoryLabel: "Breakfast · Quick",
+      categoryLabel: "Breakfast Â· Quick",
       prepTimeMinutes: 10,
       cookTimeMinutes: 10,
       timeMinutes: 20,
@@ -213,7 +213,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "herb-baked-eggs-skillet",
       title: "Herb & Tomato Baked Eggs Skillet",
-      categoryLabel: "Brunch · One-Skillet",
+      categoryLabel: "Brunch Â· One-Skillet",
       prepTimeMinutes: 6,
       cookTimeMinutes: 12,
       timeMinutes: 18,
@@ -235,14 +235,14 @@ document.addEventListener("DOMContentLoaded", function () {
       steps: [
         "Cook bell pepper and garlic in olive oil until tender.",
         "Stir in paprika and diced tomatoes; simmer 6 minutes until thickened.",
-        "Make four small wells and crack an egg into each; cover and cook 4–5 minutes.",
+        "Make four small wells and crack an egg into each; cover and cook 4â€“5 minutes.",
         "Scatter with parsley and serve straight from the skillet."
       ]
     },
     {
       id: "rustic-sourdough-ricotta-loaf",
       title: "Crusty Sourdough & Whipped Ricotta Loaf",
-      categoryLabel: "Artisan Bake · Breakfast",
+      categoryLabel: "Artisan Bake Â· Breakfast",
       prepTimeMinutes: 15,
       cookTimeMinutes: 30,
       timeMinutes: 45,
@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "crispy-sage-butter-gnocchi",
       title: "Crispy Sage & Brown Butter Gnocchi",
-      categoryLabel: "Quick · Pasta & Comfort",
+      categoryLabel: "Quick Â· Pasta & Comfort",
       prepTimeMinutes: 5,
       cookTimeMinutes: 10,
       timeMinutes: 15,
@@ -300,7 +300,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "lemon-herb-quinoa-chickpea-salad",
       title: "Lemon Herb Quinoa & Chickpea Salad",
-      categoryLabel: "Salads · Plant-Based",
+      categoryLabel: "Salads Â· Plant-Based",
       prepTimeMinutes: 15,
       cookTimeMinutes: 0,
       timeMinutes: 15,
@@ -329,7 +329,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "brown-butter-cardamom-pear-tart",
       title: "Brown Butter Cardamom Pear Tart",
-      categoryLabel: "Baked Goods · Sweet",
+      categoryLabel: "Baked Goods Â· Sweet",
       prepTimeMinutes: 10,
       cookTimeMinutes: 35,
       timeMinutes: 45,
@@ -352,7 +352,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "Whisk brown butter, sugar, eggs, almond flour, and cardamom into a smooth filling.",
         "Spread filling into the tart shell and fan sliced pears on top.",
         "Scatter sliced almonds over the edges.",
-        "Bake at 180°C (350°F) for 35–40 minutes until golden and set."
+        "Bake at 180Â°C (350Â°F) for 35â€“40 minutes until golden and set."
       ]
     }
   ];
@@ -403,6 +403,7 @@ document.addEventListener("DOMContentLoaded", function () {
     prepTimeEl: document.getElementById("recipe-prep-time"),
     cookTimeEl: document.getElementById("recipe-cook-time"),
     servingsEl: document.getElementById("recipe-servings"),
+servingsSelect: document.getElementById("servings-select"),
     difficultyEl: document.getElementById("recipe-difficulty"),
     saveBtn: document.getElementById("save-recipe-btn"),
     saveStatusMsg: document.getElementById("save-status-msg"),
@@ -470,7 +471,129 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function renderRecipeDetails(item) {
+
+  var activeServingRecipe = null;
+
+  function parseQuantity(value) {
+    value = value.trim();
+
+    var mixed = value.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+    if (mixed) {
+      return Number(mixed[1]) + Number(mixed[2]) / Number(mixed[3]);
+    }
+
+    var fraction = value.match(/^(\d+)\/(\d+)$/);
+    if (fraction) {
+      return Number(fraction[1]) / Number(fraction[2]);
+    }
+
+    return Number(value);
+  }
+
+  function formatQuantity(value) {
+    var whole = Math.floor(value);
+    var decimal = value - whole;
+
+    var fractions = [
+      [1 / 16, "1/16"], [1 / 8, "1/8"], [1 / 6, "1/6"],
+      [1 / 5, "1/5"], [1 / 4, "1/4"], [1 / 3, "1/3"],
+      [3 / 8, "3/8"], [1 / 2, "1/2"], [2 / 3, "2/3"],
+      [3 / 4, "3/4"], [4 / 5, "4/5"], [5 / 6, "5/6"],
+      [7 / 8, "7/8"], [15 / 16, "15/16"]
+    ];
+
+    if (Math.abs(decimal) < 0.015) return String(whole);
+
+    for (var i = 0; i < fractions.length; i += 1) {
+      if (Math.abs(decimal - fractions[i][0]) < 0.015) {
+        return whole === 0 ? fractions[i][1] : whole + " " + fractions[i][1];
+      }
+    }
+
+    return Number(value.toFixed(2)).toString();
+  }
+
+  function scaleIngredients(ingredients, originalCount, newCount) {
+    var multiplier = newCount / originalCount;
+
+    return ingredients.map(function (ingredient) {
+      var protectedParts = [];
+
+      var safeText = ingredient.replace(/\([^)]*\)/g, function (part) {
+        protectedParts.push(part);
+        return "§" + (protectedParts.length - 1) + "§";
+      });
+
+      safeText = safeText.replace(
+        /\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?/g,
+        function (amount) {
+          var quantity = parseQuantity(amount);
+          return isFinite(quantity) ? formatQuantity(quantity * multiplier) : amount;
+        }
+      );
+
+      return safeText.replace(/§(\d+)§/g, function (match, index) {
+        return protectedParts[Number(index)];
+      });
+    });
+  }
+
+  function setupServingControl(item) {
+    activeServingRecipe = item;
+
+    var match = item.servings.match(/(\d+(?:\.\d+)?)/);
+    var originalCount = match ? Number(match[1]) : 2;
+    var unit = /slice/i.test(item.servings) ? "slices" : "servings";
+    var select = elements.servingsSelect;
+
+    if (!select) {
+      if (elements.servingsEl) elements.servingsEl.textContent = item.servings;
+  
+      return;
+    }
+
+    var originalOptionExists = false;
+
+    for (var i = 0; i < select.options.length; i += 1) {
+      if (Number(select.options[i].value) === originalCount) {
+        originalOptionExists = true;
+        break;
+      }
+    }
+
+    if (!originalOptionExists) {
+      var originalOption = document.createElement("option");
+      originalOption.value = String(originalCount);
+      originalOption.textContent = originalCount + " " + unit;
+      select.appendChild(originalOption);
+    }
+
+    select.value = String(originalCount);
+
+    select.onchange = function () {
+      updateServingControl(item);
+    };
+
+    updateServingControl(item);
+  }
+
+  function updateServingControl(item) {
+    var select = elements.servingsSelect;
+    if (!select) return;
+
+    var match = item.servings.match(/(\d+(?:\.\d+)?)/);
+    var originalCount = match ? Number(match[1]) : 2;
+    var selectedCount = Number(select.value);
+    var unit = /slice/i.test(item.servings) ? "slices" : "servings";
+
+    if (!selectedCount || !originalCount) return;
+
+    if (elements.servingsEl) {
+      elements.servingsEl.textContent = selectedCount + " " + unit;
+    }
+
+    renderIngredients(scaleIngredients(item.ingredients, originalCount, selectedCount));
+  }  function renderRecipeDetails(item) {
     document.title = item.title + " | FORK & SHARE";
 
     if (elements.notFoundView) {
@@ -534,15 +657,13 @@ document.addEventListener("DOMContentLoaded", function () {
         item.cookTimeMinutes === 0 ? "No cook" : item.cookTimeMinutes + " mins";
     }
 
-    if (elements.servingsEl) {
-      elements.servingsEl.textContent = item.servings;
-    }
+    setupServingControl(item);
 
     if (elements.difficultyEl) {
       elements.difficultyEl.textContent = item.difficulty;
     }
 
-    renderIngredients(item.ingredients);
+
     renderSteps(item.steps);
     renderTags(item.tags);
     syncSaveButton(savedIds.indexOf(item.id) !== -1, false);
@@ -682,3 +803,5 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 });
+
+

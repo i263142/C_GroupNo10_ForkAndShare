@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Recipes | FORK &amp; SHARE</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/account.css">
+</head>
+<body data-account-page="saved-recipes">
+  <!-- Design 1: Brand Header + Design 2: Responsive Primary Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html">
+        <span class="brand-name">FORK &amp; SHARE</span>
+        <span class="brand-tagline">Recipe Sharing Hub</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <div class="container">
+        <ul id="primary-nav" class="nav-list" data-nav-menu>
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="explore.html">Explore</a></li>
+          <li><a class="nav-link" href="categories.html">Categories</a></li>
+          <li><a class="nav-link" href="meal-planner.html">Meal Planner</a></li>
+          <li><a class="nav-link" href="share-recipe.html">Share a Recipe</a></li>
+          <li><a class="nav-link" href="community.html">Community</a></li>
+          <li><a class="nav-link is-active" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <div class="account-shell">
+        <aside class="account-sidebar" aria-label="Account Navigation">
+          <h2 class="account-sidebar-title">My Account</h2>
+          <p id="saved-account-status" style="font-size: 0.82rem; padding: 0.45rem 0.65rem 0; margin: 0;"></p>
+          <ul class="account-nav">
+            <li>
+              <a class="account-nav-item" href="profile.html">
+                <span>My Profile</span>
+              </a>
+            </li>
+            <li>
+              <a class="account-nav-item is-active" href="saved-recipes.html" aria-current="page">
+                <span>Saved Recipes</span>
+                <span id="sidebar-saved-count" class="account-nav-badge">0</span>
+              </a>
+            </li>
+            <li>
+              <a class="account-nav-item" href="profile.html#settings">
+                <span>Settings</span>
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                id="saved-sidebar-logout"
+                class="account-nav-item account-nav-item--logout"
+              >
+                <span>Log Out</span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+
+        <div class="account-content">
+          <!-- Saved Recipes Header -->
+          <section class="saved-header-bar" aria-label="Saved Recipes Summary">
+            <div class="saved-title-wrap">
+              <div class="saved-bookmark-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+                </svg>
+              </div>
+              <div>
+                <h1>Saved Recipes</h1>
+                <p class="saved-subtitle">
+                  Your personal collection of bookmarked Fork &amp; Share favourites.
+                </p>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <span id="saved-total-badge" class="pill-tag pill-tag--peach">0 recipes saved</span>
+              <a href="explore.html" class="btn btn-secondary btn-sm">Browse Recipes</a>
+            </div>
+          </section>
+
+          <!-- Search & Category Filter Bar -->
+          <section class="saved-controls-card" aria-label="Filter Saved Recipes">
+            <div class="saved-filter-row">
+              <div>
+                <label class="form-label" for="saved-search-input">Search Saved Recipes</label>
+                <input
+                  id="saved-search-input"
+                  type="search"
+                  class="form-input"
+                  placeholder="Search by recipe name, author, or dietary tag..."
+                >
+              </div>
+
+              <div>
+                <label class="form-label" for="saved-category-select">Category</label>
+                <select id="saved-category-select" class="form-select"></select>
+              </div>
+
+              <div>
+                <label class="form-label" for="saved-sort-select">Sort By</label>
+                <select id="saved-sort-select" class="form-select">
+                  <option value="recent">Recently Saved</option>
+                  <option value="time">Quickest Prep</option>
+                  <option value="az">Title (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="category-chip-row" class="category-chip-row" aria-label="Quick category filters"></div>
+
+            <div class="saved-results-meta">
+              <span id="saved-results-count">0 recipes saved</span>
+            </div>
+          </section>
+
+          <!-- Saved Recipes Grid -->
+          <section aria-label="Saved Recipes List">
+            <div id="saved-recipes-grid" class="recipes-grid"></div>
+
+            <!-- Empty State (no saved recipes at all) -->
+            <div id="saved-empty-state" class="empty-state-card" hidden>
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+                </svg>
+              </div>
+              <h2>No Saved Recipes Yet</h2>
+              <p>
+                Your saved cookbook is currently empty. Explore community dishes and bookmark
+                recipes to cook later.
+              </p>
+              <div class="empty-state-actions">
+                <a href="explore.html" class="btn btn-primary">Explore Recipes</a>
+                <button type="button" id="restore-samples-btn" class="btn btn-outline">
+                  Restore Sample Recipes
+                </button>
+              </div>
+            </div>
+
+            <!-- No Filter Matches State -->
+            <div id="saved-no-matches" class="empty-state-card" hidden>
+              <h2>No Matching Recipes Found</h2>
+              <p>Try clearing your search term or switching back to all categories.</p>
+              <div class="empty-state-actions">
+                <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+                  Reset Search &amp; Filters
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Featured Dishes Showcase (Always Visible to Inspire & Save) -->
+          <section class="recommended-section" aria-label="Featured Dishes to Save">
+            <div class="recommended-header">
+              <div>
+                <span class="recommended-eyebrow">Fresh From Our Kitchen</span>
+                <h2>Featured Dishes to Try &amp; Save</h2>
+                <p class="recommended-subtitle">
+                  Click any dish photo to read the full recipe, or save your favourites to your cookbook.
+                </p>
+              </div>
+              <a href="explore.html" class="btn btn-outline btn-sm">See All Recipes</a>
+            </div>
+            <div id="recommended-recipes-grid" class="recipes-grid recommended-grid"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Quick View Recipe Modal -->
+  <div
+    id="recipe-detail-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-recipe-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-recipe-title">Recipe Details</h2>
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-recipe-modal
+          aria-label="Close recipe details"
+        >
+          &times;
+        </button>
+      </div>
+
+      <img id="modal-recipe-image" class="recipe-modal-hero" alt="" hidden>
+
+      <p id="modal-recipe-meta" class="pill-tag pill-tag--peach"></p>
+      <p id="modal-recipe-desc" style="margin-top: 0.75rem;"></p>
+
+      <h3>Ingredients</h3>
+      <ul id="modal-recipe-ingredients" class="recipe-modal-list"></ul>
+
+      <h3>Preparation Steps</h3>
+      <ol id="modal-recipe-steps" class="recipe-modal-list"></ol>
+
+      <div class="modal-footer">
+        <a href="explore.html" class="btn btn-outline btn-sm">More on Explore</a>
+        <button type="button" class="btn btn-primary btn-sm" data-close-recipe-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo Toast -->
+  <div class="toast-region" aria-live="polite">
+    <div id="saved-toast" class="toast-banner" hidden>
+      <span id="saved-toast-msg"></span>
+      <button type="button" id="saved-toast-undo" class="toast-undo-btn">Undo</button>
+      <button type="button" id="saved-toast-dismiss" class="toast-dismiss-btn" aria-label="Dismiss notice">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Design 3: Community Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">FORK &amp; SHARE</span>
+
+      <ul class="footer-links" aria-label="Footer Navigation">
+        <li><a class="footer-link" href="../index.html#about">About</a></li>
+        <li><a class="footer-link" href="../index.html#contact">Contact</a></li>
+        <li><a class="footer-link" href="community.html">Community</a></li>
+      </ul>
+
+      <p class="footer-copy">&copy; 2026 FORK &amp; SHARE</p>
+    </div>
+  </footer>
+
+  <script src="../js/shared.js" defer></script>
+  <script src="../js/account.js" defer></script>
+</body>
+</html>
