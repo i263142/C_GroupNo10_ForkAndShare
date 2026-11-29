@@ -1,0 +1,575 @@
+/* ==========================================================================
+   FORK & SHARE — Submit Recipe Page Styles (pages/share-recipe.html)
+   Built on top of css/style.css design tokens and shared conventions.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Top Bar & Page Layout
+   -------------------------------------------------------------------------- */
+.edit-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.edit-not-found-copy {
+  margin: 0;
+  color: var(--dark-brown);
+}
+
+.share-topbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.share-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  background-color: #fbf6ee;
+  color: var(--forest-green);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.share-back-link:hover {
+  background-color: var(--warm-peach);
+  border-color: var(--dark-brown);
+  color: var(--dark-brown);
+}
+
+.share-heading {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.share-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.form-card {
+  background-color: #fbf6ee;
+}
+
+.form-field-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-section-title {
+  display: block;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--forest-green);
+}
+
+.form-field-header .form-section-title {
+  margin-bottom: 0;
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--sage-green);
+  font-weight: 600;
+}
+
+.required-mark {
+  color: #9e2a2b;
+}
+
+/* --------------------------------------------------------------------------
+   2. Inputs, Validation & Error Banners
+   -------------------------------------------------------------------------- */
+.text-input,
+.select-input,
+.step-textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--dark-brown);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.text-input:focus,
+.select-input:focus,
+.step-textarea:focus,
+.stepper-input:focus {
+  border-color: var(--forest-green);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(53, 76, 55, 0.16);
+}
+
+.text-input:disabled,
+.select-input:disabled,
+.step-textarea:disabled,
+.stepper-input:disabled {
+  background-color: #e8e4dc;
+  color: #7a7269;
+  border-color: #c9c2b8;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.pill-toggle:disabled,
+.more-tags-btn:disabled,
+.btn:disabled,
+.file-upload-label.is-disabled {
+  background-color: #e8e4dc;
+  color: #7a7269;
+  border-color: #c9c2b8;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.is-invalid,
+[aria-invalid="true"] {
+  border-color: #9e2a2b !important;
+  box-shadow: 0 0 0 3px rgba(158, 42, 43, 0.12);
+}
+
+.field-error {
+  margin: 0.55rem 0 0;
+  color: #9e2a2b;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form-banner {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.form-banner--error {
+  background-color: #fdf2f2;
+  border: 1.5px solid #9e2a2b;
+  color: #7f1d1d;
+}
+
+/* --------------------------------------------------------------------------
+   3. Category Pill Toggles & Show More
+   -------------------------------------------------------------------------- */
+[hidden],
+.is-hidden {
+  display: none !important;
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.category-pills--extra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.tag-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tag-subgroup-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sage-green);
+}
+
+.pill-toggle {
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--sage-green);
+  border-radius: 999px;
+  background-color: var(--cream);
+  color: var(--forest-green);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.pill-toggle:hover {
+  background-color: var(--warm-peach);
+  border-color: var(--dark-brown);
+  color: var(--dark-brown);
+}
+
+.pill-toggle.is-selected,
+.pill-toggle[aria-pressed="true"] {
+  background-color: var(--forest-green);
+  border-color: var(--forest-green);
+  color: var(--cream);
+}
+
+.more-tags-wrap {
+  margin-top: 0.75rem;
+}
+
+.more-tags-btn {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--forest-green);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.more-tags-btn:hover {
+  background-color: var(--warm-peach);
+  color: var(--dark-brown);
+}
+
+/* --------------------------------------------------------------------------
+   4. Servings & Time Steppers
+   -------------------------------------------------------------------------- */
+.steppers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stepper-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stepper-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--dark-brown);
+}
+
+.stepper-control {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.stepper-btn {
+  width: 40px;
+  min-height: 40px;
+  border: 0;
+  background-color: var(--cream);
+  color: var(--forest-green);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background-color: var(--warm-peach);
+  color: var(--dark-brown);
+}
+
+.stepper-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stepper-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0.45rem 0.35rem;
+  border: 0;
+  border-inline: 1px solid rgba(135, 150, 109, 0.35);
+  background-color: #ffffff;
+  color: var(--dark-brown);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   5. Dynamic Ingredients & Preparation Steps
+   -------------------------------------------------------------------------- */
+.ingredient-columns-head {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 90px 108px 40px;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sage-green);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dynamic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 90px 108px 40px;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.row-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--sage-green);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--forest-green);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.row-icon-btn:hover:not(:disabled) {
+  background-color: var(--warm-peach);
+  border-color: var(--dark-brown);
+  color: var(--dark-brown);
+}
+
+.row-icon-btn--remove:hover:not(:disabled) {
+  background-color: #fdf2f2;
+  border-color: #9e2a2b;
+  color: #9e2a2b;
+}
+
+.row-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: start;
+}
+
+.step-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 0.25rem;
+  border-radius: 50%;
+  background-color: var(--forest-green);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.step-textarea {
+  resize: vertical;
+  min-height: 62px;
+}
+
+.step-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.1rem;
+}
+
+.add-row-btn {
+  margin-top: 0.85rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Image Upload & Preview
+   -------------------------------------------------------------------------- */
+.image-upload-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.image-preview-box {
+  width: 160px;
+  height: 120px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid var(--sage-green);
+  background-color: var(--cream);
+  flex-shrink: 0;
+}
+
+.image-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-upload-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  flex: 1;
+  min-width: 210px;
+}
+
+.file-upload-label {
+  cursor: pointer;
+}
+
+.file-upload-label:focus-within {
+  outline: 3px solid var(--forest-green);
+  outline-offset: 2px;
+  background-color: var(--sage-green);
+  border-color: var(--sage-green);
+  color: var(--cream);
+}
+
+.image-status-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--dark-brown);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.84rem;
+}
+
+.btn-danger-outline {
+  background-color: transparent;
+  color: #9e2a2b;
+  border-color: #9e2a2b;
+}
+
+.btn-danger-outline:hover {
+  background-color: #fdf2f2;
+  color: #7f1d1d;
+  border-color: #7f1d1d;
+}
+
+/* --------------------------------------------------------------------------
+   7. Form Actions
+   -------------------------------------------------------------------------- */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.form-actions--edit {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .steppers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ingredient-columns-head {
+    display: none;
+  }
+
+  .ingredient-row {
+    grid-template-columns: 1fr 1fr;
+    padding: 0.75rem;
+    border: 1px solid rgba(135, 150, 109, 0.4);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+  }
+
+  .ingredient-name-input {
+    grid-column: 1 / -1;
+  }
+
+  .ingredient-remove-btn {
+    justify-self: end;
+  }
+
+  .step-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+
+  .step-row-controls {
+    grid-column: 2 / -1;
+  }
+}
