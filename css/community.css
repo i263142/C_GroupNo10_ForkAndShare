@@ -64,7 +64,7 @@
    3. Rating Summary Box
    -------------------------------------------------------------------------- */
 .rating-summary {
-  background-color: #fff;
+  background-color: var(--surface-card);
   text-align: center;
   padding: 1.35rem 1rem;
   display: flex;
@@ -112,7 +112,7 @@
    4. Write a Review Form (States 2 & 3)
    -------------------------------------------------------------------------- */
 .review-form-card {
-  background-color: #fff;
+  background-color: var(--surface-card);
   padding: 1.35rem 1.4rem;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -163,7 +163,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--dark-brown);
-  background-color: var(--cream);
+  background-color: var(--surface-input);
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
@@ -187,22 +187,22 @@
 .form-textarea:focus {
   outline: none;
   border-color: var(--forest-green);
-  background-color: #fff;
+  background-color: var(--surface-input);
 }
 
 /* State 3 — Invalid Review field highlight (matches pink/red prototype highlight) */
 .form-input.is-invalid,
 .form-select.is-invalid,
 .form-textarea.is-invalid {
-  border-color: #b42318;
-  background-color: #fdecec;
+  border-color: var(--status-error);
+  background-color: var(--status-error-bg);
 }
 
 .field-error {
   margin: 0;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #b42318;
+  color: var(--status-error);
 }
 
 .field-error[hidden] {
@@ -222,9 +222,9 @@
 }
 
 .form-feedback--error {
-  background-color: #fdecec;
-  border: 1px solid #b42318;
-  color: #8c1d13;
+  background-color: var(--status-error-bg);
+  border: 1px solid var(--status-error-border);
+  color: var(--status-error);
 }
 
 .review-submit-btn {
@@ -321,7 +321,7 @@
 
 /* State 1: No Reviews Card */
 .no-reviews-card {
-  background-color: #fff;
+  background-color: var(--surface-card);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -373,7 +373,7 @@
 }
 
 .review-card {
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
   padding: 1rem 1.1rem;
@@ -390,7 +390,7 @@
 
 .review-card--new {
   border-color: var(--forest-green);
-  background-color: #fbf8f3;
+  background-color: var(--surface-input);
 }
 
 .review-card__top {
@@ -475,7 +475,7 @@
 }
 
 .faq-item {
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -498,7 +498,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1rem;
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 0;
   text-align: left;
   font-family: var(--font-body);
@@ -535,7 +535,7 @@
 
 .faq-panel {
   padding: 0.85rem 1rem 1rem;
-  background-color: #fff;
+  background-color: var(--surface-card);
   font-size: 0.94rem;
   color: var(--dark-brown);
   line-height: 1.55;

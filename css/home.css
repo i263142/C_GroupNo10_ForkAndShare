@@ -55,7 +55,7 @@
   padding: 0.7rem 0.95rem;
   border: 2px solid var(--sage-green);
   border-radius: var(--radius-sm);
-  background-color: var(--cream);
+  background-color: var(--surface-input);
   color: var(--dark-brown);
   font-family: var(--font-body);
   font-size: 0.98rem;

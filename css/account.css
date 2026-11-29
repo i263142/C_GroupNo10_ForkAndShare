@@ -5,12 +5,8 @@
    ========================================================================== */
 
 :root {
-  --surface-card: #FAF4EB;
-  --surface-elevated: #FFFDF9;
   --surface-soft: rgba(135, 150, 109, 0.14);
   --surface-peach-soft: rgba(221, 170, 121, 0.22);
-  --status-error: #A62626;
-  --status-error-bg: #FDF1F0;
   --status-success: #2C5E3B;
   --status-success-bg: #EDF5EE;
   --status-warning: #8A5316;
@@ -115,7 +111,7 @@
   font-family: var(--font-body);
   font-size: 0.98rem;
   color: var(--dark-brown);
-  background-color: var(--surface-elevated);
+  background-color: var(--surface-input);
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-sm);
   transition:

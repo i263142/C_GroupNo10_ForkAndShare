@@ -112,7 +112,7 @@
 
 /* Each individual seasonal card */
 .seasonal-card {
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -184,7 +184,7 @@
 
 /* Each featured recipe card */
 .featured-card {
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
   overflow: hidden;

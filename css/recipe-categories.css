@@ -44,7 +44,7 @@
   align-items: flex-end;    /* align labels + inputs along the bottom */
   gap: 1rem;
   padding: 1.25rem 1.5rem;
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
   margin-bottom: 2rem;
@@ -98,7 +98,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--dark-brown);
-  background-color: var(--cream);
+  background-color: var(--surface-input);
   transition: border-color var(--transition-fast);
   /* Remove the default browser 'x' button on search inputs */
   -webkit-appearance: none;
@@ -117,7 +117,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--dark-brown);
-  background-color: var(--cream);
+  background-color: var(--surface-input);
   cursor: pointer;
   /* Style the native dropdown arrow */
   appearance: none;
@@ -146,7 +146,7 @@
 
 /* Each individual category card */
 .category-card {
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
   overflow: hidden;             /* keeps the image inside the rounded corners */
@@ -252,7 +252,7 @@
 .categories-seasonal-cta {
   text-align: center;
   padding: 2rem 1.5rem;
-  background-color: #fff;
+  background-color: var(--surface-card);
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-md);
 }

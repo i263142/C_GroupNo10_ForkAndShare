@@ -33,7 +33,7 @@
   padding: 0.35rem 0.75rem;
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-sm);
-  background-color: #fbf6ee;
+  background-color: var(--surface-card);
   color: var(--forest-green);
   font-size: 0.9rem;
   font-weight: 600;
@@ -63,7 +63,7 @@
 }
 
 .form-card {
-  background-color: #fbf6ee;
+  background-color: var(--surface-card);
 }
 
 .form-field-header {
@@ -95,7 +95,7 @@
 }
 
 .required-mark {
-  color: #9e2a2b;
+  color: var(--status-error);
 }
 
 /* --------------------------------------------------------------------------
@@ -108,7 +108,7 @@
   padding: 0.65rem 0.85rem;
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--surface-input);
   color: var(--dark-brown);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -129,9 +129,9 @@
 .select-input:disabled,
 .step-textarea:disabled,
 .stepper-input:disabled {
-  background-color: #e8e4dc;
-  color: #7a7269;
-  border-color: #c9c2b8;
+  background-color: var(--surface-disabled);
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
   cursor: not-allowed;
   opacity: 0.85;
 }
@@ -140,22 +140,22 @@
 .more-tags-btn:disabled,
 .btn:disabled,
 .file-upload-label.is-disabled {
-  background-color: #e8e4dc;
-  color: #7a7269;
-  border-color: #c9c2b8;
+  background-color: var(--surface-disabled);
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
   cursor: not-allowed;
   opacity: 0.85;
 }
 
 .is-invalid,
 [aria-invalid="true"] {
-  border-color: #9e2a2b !important;
+  border-color: var(--status-error) !important;
   box-shadow: 0 0 0 3px rgba(158, 42, 43, 0.12);
 }
 
 .field-error {
   margin: 0.55rem 0 0;
-  color: #9e2a2b;
+  color: var(--status-error);
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -168,9 +168,9 @@
 }
 
 .form-banner--error {
-  background-color: #fdf2f2;
-  border: 1.5px solid #9e2a2b;
-  color: #7f1d1d;
+  background-color: var(--status-error-bg);
+  border: 1.5px solid var(--status-error-border);
+  color: var(--status-error);
 }
 
 /* --------------------------------------------------------------------------
@@ -248,7 +248,7 @@
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--sage-green);
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--surface-input);
   color: var(--forest-green);
   font-family: var(--font-body);
   font-size: 0.84rem;
@@ -289,7 +289,7 @@
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--surface-input);
 }
 
 .stepper-btn {
@@ -322,7 +322,7 @@
   padding: 0.45rem 0.35rem;
   border: 0;
   border-inline: 1px solid rgba(135, 150, 109, 0.35);
-  background-color: #ffffff;
+  background-color: var(--surface-input);
   color: var(--dark-brown);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -367,7 +367,7 @@
   padding: 0;
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--surface-input);
   color: var(--forest-green);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -386,9 +386,9 @@
 }
 
 .row-icon-btn--remove:hover:not(:disabled) {
-  background-color: #fdf2f2;
-  border-color: #9e2a2b;
-  color: #9e2a2b;
+  background-color: var(--status-error-bg);
+  border-color: var(--status-error);
+  color: var(--status-error);
 }
 
 .row-icon-btn:disabled {
@@ -505,14 +505,14 @@
 
 .btn-danger-outline {
   background-color: transparent;
-  color: #9e2a2b;
-  border-color: #9e2a2b;
+  color: var(--status-error);
+  border-color: var(--status-error);
 }
 
 .btn-danger-outline:hover {
-  background-color: #fdf2f2;
-  color: #7f1d1d;
-  border-color: #7f1d1d;
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
+  border-color: var(--status-error);
 }
 
 /* --------------------------------------------------------------------------
@@ -554,7 +554,7 @@
     padding: 0.75rem;
     border: 1px solid rgba(135, 150, 109, 0.4);
     border-radius: var(--radius-sm);
-    background-color: #ffffff;
+    background-color: var(--surface-input);
   }
 
   .ingredient-name-input {

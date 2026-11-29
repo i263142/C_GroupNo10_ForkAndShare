@@ -48,7 +48,7 @@
   padding: 0.35rem 0.8rem;
   border: 1px solid var(--sage-green);
   border-radius: 999px;
-  background-color: #fbf6ee;
+  background-color: var(--surface-card);
   color: var(--forest-green);
   font-size: 0.85rem;
   font-weight: 700;
@@ -64,7 +64,7 @@
   gap: 1rem;
   padding: 1.15rem 1.25rem;
   margin-bottom: 1.75rem;
-  background-color: #fbf6ee;
+  background-color: var(--surface-card);
 }
 
 .my-recipes-search-wrap {
@@ -85,7 +85,7 @@
   padding: 0.65rem 0.9rem 0.65rem 2.55rem;
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--surface-input);
   color: var(--dark-brown);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -99,9 +99,9 @@
 }
 
 .my-recipes-search-input:disabled {
-  background-color: #e8e4dc;
-  color: #7a7269;
-  border-color: #c9c2b8;
+  background-color: var(--surface-disabled);
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
   cursor: not-allowed;
   opacity: 0.85;
 }
@@ -174,7 +174,7 @@
   min-height: 290px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--surface-card);
   border: 1.5px solid var(--sage-green);
   box-shadow: 0 4px 14px rgba(73, 58, 48, 0.06);
   transition:
@@ -197,23 +197,23 @@
   gap: 0.75rem;
   padding: 2rem 1.25rem;
   border: 2px dashed var(--sage-green);
-  background-color: #fbf6ee;
+  background-color: var(--surface-card);
   color: var(--forest-green);
   text-decoration: none;
   text-align: center;
 }
 
 .recipe-card--create:hover {
-  background-color: #ffffff;
+  background-color: var(--surface-input);
   border-color: var(--forest-green);
   color: var(--forest-green);
 }
 
 .recipe-card--create.is-disabled,
 .recipe-card--create[aria-disabled="true"] {
-  background-color: #e8e4dc;
-  color: #7a7269;
-  border-color: #c9c2b8;
+  background-color: var(--surface-disabled);
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
   cursor: not-allowed;
   opacity: 0.85;
   transform: none;
@@ -223,8 +223,8 @@
 .recipe-card--create.is-disabled:hover .create-card__icon,
 .recipe-card--create[aria-disabled="true"]:hover .create-card__icon {
   background-color: var(--cream);
-  border-color: #c9c2b8;
-  color: #7a7269;
+  border-color: var(--border-disabled);
+  color: var(--text-disabled);
   transform: none;
 }
 
@@ -304,9 +304,9 @@
 }
 
 .recipe-card__edit-btn:disabled {
-  background-color: #e8e4dc;
-  color: #7a7269;
-  border-color: #c9c2b8;
+  background-color: var(--surface-disabled);
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
   cursor: not-allowed;
   opacity: 0.85;
   transform: none;
@@ -413,7 +413,7 @@
   padding: 2.5rem 1.5rem;
   border: 1.5px solid var(--sage-green);
   border-radius: var(--radius-md);
-  background-color: #fbf6ee;
+  background-color: var(--surface-card);
 }
 
 @media (max-width: 600px) {

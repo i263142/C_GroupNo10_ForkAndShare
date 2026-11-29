@@ -23,11 +23,11 @@
     .ws-title {
       margin: 0 0 0.25rem;
       font-size: 1.85rem;
-      color: var(--forest-green, #1b4332);
+      color: var(--forest-green);
     }
     .ws-subtitle {
       margin: 0;
-      color: #4b5563;
+      color: var(--dark-brown);
     }
     .ws-week-bar {
       display: flex;
@@ -36,9 +36,9 @@
       margin-bottom: 1.5rem;
     }
     .ws-week-btn {
-      border: 1.5px solid #2d6a4f;
-      background: #ffffff;
-      color: #1b4332;
+      border: 1.5px solid var(--forest-green);
+      background: var(--surface-card);
+      color: var(--forest-green);
       padding: 0.55rem 1.15rem;
       border-radius: 999px;
       font-weight: 600;
@@ -46,8 +46,8 @@
       transition: all 0.2s ease;
     }
     .ws-week-btn.is-active {
-      background: #2d6a4f;
-      color: #ffffff;
+      background: var(--forest-green);
+      color: var(--cream);
     }
     .ws-week-banner {
       display: flex;
@@ -55,8 +55,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
+      background: var(--surface-card);
+      border: 1px solid var(--sage-green);
       border-radius: 14px;
       padding: 1rem 1.25rem;
       margin-bottom: 1.5rem;
@@ -64,35 +64,35 @@
     .ws-week-heading {
       margin: 0;
       font-size: 1.2rem;
-      color: #14532d;
+      color: var(--forest-green);
     }
     .ws-week-theme {
       margin: 0.2rem 0 0;
       font-size: 0.92rem;
-      color: #374151;
+      color: var(--dark-brown);
     }
     .ws-reset-btn {
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: #1f2937;
+      border: 1px solid var(--sage-green);
+      background: var(--surface-input);
+      color: var(--forest-green);
       padding: 0.45rem 0.9rem;
       border-radius: 8px;
       font-size: 0.88rem;
       cursor: pointer;
     }
     .ws-day-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+      background: var(--surface-card);
+      border: 1px solid var(--sage-green);
       border-radius: 16px;
       padding: 1.25rem;
       margin-bottom: 1.35rem;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 10px var(--border-subtle);
     }
     .ws-day-title {
       margin: 0 0 1rem;
       font-size: 1.2rem;
-      color: #111827;
-      border-bottom: 1px solid #f3f4f6;
+      color: var(--forest-green);
+      border-bottom: 1px solid var(--warm-peach);
       padding-bottom: 0.5rem;
     }
     .ws-meals-grid {
@@ -105,24 +105,24 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #2d6a4f;
+      color: var(--forest-green);
       margin-bottom: 0.45rem;
     }
     .ws-dish-card {
       display: flex;
       gap: 0.8rem;
       align-items: center;
-      border: 1.5px solid #e5e7eb;
+      border: 1.5px solid var(--border-subtle);
       border-radius: 12px;
       padding: 0.65rem;
       cursor: pointer;
-      background: #fafafa;
+      background: var(--cream);
       transition: all 0.18s ease;
     }
     .ws-dish-card.is-selected {
-      border-color: #2d6a4f;
-      background: #ecfdf5;
-      box-shadow: 0 0 0 2px rgba(45, 106, 79, 0.15);
+      border-color: var(--forest-green);
+      background: var(--surface-input);
+      box-shadow: 0 0 0 2px rgba(53, 76, 55, 0.16);
     }
     .ws-dish-img {
       width: 74px;
@@ -130,7 +130,7 @@
       border-radius: 10px;
       object-fit: cover;
       flex-shrink: 0;
-      background: #e5e7eb;
+      background: var(--cream);
     }
     .ws-dish-info {
       flex: 1;
@@ -140,12 +140,12 @@
       margin: 0 0 0.2rem;
       font-size: 0.98rem;
       font-weight: 700;
-      color: #111827;
+      color: var(--dark-brown);
     }
     .ws-dish-meta {
       margin: 0 0 0.35rem;
       font-size: 0.82rem;
-      color: #4b5563;
+      color: var(--sage-green);
     }
     .ws-dish-badge {
       display: inline-block;
@@ -153,29 +153,29 @@
       font-weight: 600;
       padding: 0.18rem 0.55rem;
       border-radius: 999px;
-      background: #e5e7eb;
-      color: #374151;
+      background: var(--surface-card);
+      color: var(--dark-brown);
     }
     .ws-dish-card.is-selected .ws-dish-badge {
-      background: #2d6a4f;
-      color: #ffffff;
+      background: var(--forest-green);
+      color: var(--cream);
     }
     .ws-summary-box {
       margin-top: 1.75rem;
-      background: #f9fafb;
-      border: 1px solid #d1d5db;
+      background: var(--surface-card);
+      border: 1px solid var(--sage-green);
       border-radius: 14px;
       padding: 1.1rem 1.25rem;
     }
     .ws-summary-title {
       margin: 0 0 0.45rem;
       font-size: 1.05rem;
-      color: #111827;
+      color: var(--forest-green);
     }
     .ws-summary-text {
       margin: 0;
       font-size: 0.92rem;
-      color: #374151;
+      color: var(--dark-brown);
     }
   </style>
 </head>
