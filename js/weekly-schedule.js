@@ -1641,3 +1641,57 @@
     renderAll();
   });
 })();
+
+const DISH_IMAGES = {
+  // Breakfast (7 distinct dishes)
+  "Oatmeal with Banana & Berries": "https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=600&q=80",
+  "Scrambled Eggs on Sourdough Toast": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80",
+  "Fluffy Blueberry Pancakes": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80",
+  "Spinach & Cheese Omelette": "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=600&q=80",
+  "Granola & Yogurt Parfait": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80",
+  "Fresh Tropical Fruit Bowl": "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=600&q=80",
+  "Avocado & Boiled Egg Toast": "https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=600&q=80",
+
+  // Lunch (7 distinct dishes)
+  "Herb Grilled Chicken Rice Bowl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
+  "Spiced Vegetable Biryani": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
+  "Mediterranean Grilled Chicken Salad": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80",
+  "Creamy Garlic Mushroom Pasta": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80",
+  "Crispy Chicken Tikka Wrap": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80",
+  "Roasted Veggie & Hummus Sandwich": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80",
+  "Aromatic Chicken Pulao": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80",
+
+  // Dinner (7 distinct dishes)
+  "Classic Basil Tomato Pasta": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80",
+  "Hearty Chicken & Sweetcorn Soup": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80",
+  "Grilled Paneer & Veggie Skewers": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+  "Stir-Fried Garlic Herb Rice": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80",
+  "Sesame Vegetable Hakka Noodles": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80",
+  "Lemon Herb Grilled Chicken": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=600&q=80",
+  "Baked Cheese Macaroni": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=600&q=80"
+};
+
+function getDishImageSrc(dishName) {
+  return DISH_IMAGES[dishName] || "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80";
+}
+
+function createDishImageElement(dishName) {
+  const img = document.createElement("img");
+  img.src = getDishImageSrc(dishName);
+  img.alt = dishName;
+  img.loading = "lazy";
+  img.className = "dish-thumb";
+
+  img.addEventListener("error", function handleImgError() {
+    img.removeEventListener("error", handleImgError);
+    const svgFallback = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+      <rect width="320" height="200" fill="#F5EBDD"/>
+      <rect x="8" y="8" width="304" height="184" rx="10" fill="none" stroke="#87966D" stroke-width="2"/>
+      <text x="160" y="95" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#354C37">${dishName}</text>
+      <text x="160" y="122" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#493A30">FORK &amp; SHARE</text>
+    </svg>`;
+    img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgFallback);
+  });
+
+  return img;
+}
