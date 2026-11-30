@@ -1,10 +1,10 @@
 # Fork & Share
 
 ## Theme
-Theme #21: https://i263142.github.io/C_GroupNo10_ForkAndShare/pages/index.html 
+Theme #21: Recipe Sharing Hub (Food)
 
 ## Links
-- Live Website: will insert later
+- Live Website: https://i263142.github.io/C_GroupNo10_ForkAndShare/pages/index.html
 - Google Form: https://docs.google.com/forms/d/e/1FAIpQLSc6-torILoLA9QQRprz2yePYeM9Q4c3beTbv-qjAPOLBJCE1g/viewform?usp=publish-editor 
 
 ## Feature Table
