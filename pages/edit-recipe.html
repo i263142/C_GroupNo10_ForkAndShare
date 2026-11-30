@@ -6,7 +6,7 @@
   <title>Edit Recipe | FORK &amp; SHARE</title>
   <!-- Shared Design System Stylesheet -->
   <link rel="stylesheet" href="../css/style.css">
-  <!-- Reused Form & Recipe Editor Styles -->
+  <!-- Shared Form Styles (reused from Submit Recipe) -->
   <link rel="stylesheet" href="../css/share-recipe.css">
 </head>
 <body>
@@ -55,17 +55,17 @@
         <h1 class="section-title share-heading">Edit Recipe</h1>
       </div>
 
-      <!-- Not Found State -->
+      <!-- Fallback Card When Recipe ID Is Missing or Invalid -->
       <section id="edit-not-found" class="card form-card edit-not-found" aria-live="polite" hidden>
         <h2 class="form-section-title">Recipe not found</h2>
         <p class="edit-not-found-copy">
-          We could not find the recipe you requested. It may have been deleted or the link is missing a valid recipe ID.
+          We couldn&rsquo;t find that recipe in your saved collection. It may have been deleted or the link is invalid.
         </p>
         <a href="my-recipes.html" class="btn btn-primary">Back to My Recipes</a>
       </section>
 
-      <!-- Recipe Editor Form (Same layout as Share Recipe) -->
-      <form id="edit-recipe-form" class="share-form" novalidate hidden>
+      <!-- Recipe Edit Form (Single-Column Layout) -->
+      <form id="edit-recipe-form" class="share-form" novalidate>
         <div id="form-error-banner" class="form-banner form-banner--error" role="alert" hidden></div>
 
         <!-- Categories -->
@@ -356,14 +356,12 @@
           </div>
         </section>
 
-        <!-- Submit & Delete Actions -->
+        <!-- Update & Delete Actions -->
         <div class="form-actions form-actions--edit">
-          <button type="button" id="delete-recipe-btn" class="btn btn-danger-outline">
-            Delete Recipe
-          </button>
+          <button type="button" id="delete-recipe-btn" class="btn btn-danger-outline">Delete Recipe</button>
           <div class="form-actions-right">
             <a href="my-recipes.html" class="btn btn-outline">Cancel</a>
-            <button type="submit" id="update-recipe-btn" class="btn btn-primary">Update</button>
+            <button type="submit" id="update-recipe-btn" class="btn btn-primary">Update Recipe</button>
           </div>
         </div>
       </form>
