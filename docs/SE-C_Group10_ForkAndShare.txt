@@ -1,0 +1,18 @@
+Section SE-C]
+Group No. 10
+Website Name: Fork & Share 
+Theme: Recipe Sharing Hub (Theme #21 – Food)
+Members:
+Full Name	            Roll Number
+Mahnoor Fatima	        26I-3103
+Muhammad Urfa Siddiqi	26I-3114
+Falak Naz	            26I-3138
+Ibrar Ul Haq	        26I-3142
+Ziab Liaqat	            26I-3148
+
+GitHub Repository:	https://github.com/i263142/C_GroupNo10_ForkAndShare
+
+Live Website URL:	https://i263142.github.io/C_GroupNo10_ForkAndShare/index.html
+
+Form Link:	https://docs.google.com/forms/d/e/1FAIpQLSc6-torILoLA9QQRprz2yePYeM9Q4c3beTbv-qjAPOLBJCE1g/viewform
+
